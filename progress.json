@@ -5977,7 +5977,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1804,
+      "cookies": 1805,
       "drinks": 41,
       "mathTokens": 543,
       "correctStreak": 0,
@@ -5987,8 +5987,8 @@
       "poopCounter": 4,
       "gems": 8,
       "stars": 7,
-      "mathCounter": 0,
-      "strokeCounter": 1,
+      "mathCounter": 1,
+      "strokeCounter": 2,
       "strokeTokens": 116,
       "hunger": 100,
       "happiness": 100,
@@ -6061,7 +6061,6 @@
             "w_414_write_char",
             "w_421_write_char",
             "w_417_write_char",
-            "w_420_write_char",
             "w_418_write_char",
             "w_427_write_char",
             "w_416_write_char",
@@ -6092,7 +6091,7 @@
             "w_413_write_pinyin"
           ],
           "stats": {
-            "correct": 4,
+            "correct": 5,
             "total": 38
           }
         }
@@ -6234,5 +6233,5 @@
       ]
     }
   },
-  "updatedAt": 1796035631799
+  "updatedAt": 1796035647077
 }
