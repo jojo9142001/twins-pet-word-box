@@ -5977,7 +5977,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1814,
+      "cookies": 1815,
       "drinks": 41,
       "mathTokens": 546,
       "correctStreak": 0,
@@ -5987,9 +5987,9 @@
       "poopCounter": 4,
       "gems": 8,
       "stars": 7,
-      "mathCounter": 1,
-      "strokeCounter": 3,
-      "strokeTokens": 118,
+      "mathCounter": 2,
+      "strokeCounter": 0,
+      "strokeTokens": 119,
       "hunger": 100,
       "happiness": 100,
       "activePeeps": 0,
@@ -6057,7 +6057,6 @@
         "26. 二上_第8課": {
           "total": 38,
           "remainingIds": [
-            "w_427_write_char",
             "w_411_write_char",
             "w_424_write_char",
             "w_424_write_pinyin",
@@ -6082,7 +6081,7 @@
             "w_413_write_pinyin"
           ],
           "stats": {
-            "correct": 14,
+            "correct": 15,
             "total": 38
           }
         }
@@ -6224,5 +6223,5 @@
       ]
     }
   },
-  "updatedAt": 1796035732477
+  "updatedAt": 1796035737766
 }
