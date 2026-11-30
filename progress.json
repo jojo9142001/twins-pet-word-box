@@ -2767,14 +2767,14 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1438,
+      "cookies": 1439,
       "drinks": 70,
-      "mathTokens": 660,
+      "mathTokens": 661,
       "correctStreak": 0,
       "lastPetUpdate": 1795920647738,
       "activePoops": 0,
-      "mathCounter": 2,
-      "strokeCounter": 1,
+      "mathCounter": 0,
+      "strokeCounter": 2,
       "strokeTokens": 165,
       "poopCounter": 0,
       "gems": 2,
@@ -2800,7 +2800,6 @@
         "26. 二上_第8課": {
           "total": 38,
           "remainingIds": [
-            "w_419_write_char",
             "w_424_write_char",
             "w_420_write_pinyin",
             "w_414_write_pinyin",
@@ -2824,7 +2823,7 @@
             "w_421_write_pinyin"
           ],
           "stats": {
-            "correct": 16,
+            "correct": 17,
             "total": 38
           }
         }
@@ -6237,5 +6236,5 @@
       ]
     }
   },
-  "updatedAt": 1796034796998
+  "updatedAt": 1796034809090
 }
