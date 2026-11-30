@@ -6053,6 +6053,53 @@
             "correct": 0,
             "total": 38
           }
+        },
+        "26. 二上_第8課": {
+          "total": 38,
+          "remainingIds": [
+            "w_422_write_char",
+            "w_413_write_char",
+            "w_414_write_char",
+            "w_421_write_char",
+            "w_428_write_char",
+            "w_415_write_char",
+            "w_417_write_char",
+            "w_420_write_char",
+            "w_418_write_char",
+            "w_427_write_char",
+            "w_416_write_char",
+            "w_411_write_char",
+            "w_419_write_char",
+            "w_426_write_char",
+            "w_424_write_char",
+            "w_412_write_char",
+            "w_423_write_char",
+            "w_425_write_char",
+            "w_424_write_pinyin",
+            "w_426_write_pinyin",
+            "w_421_write_pinyin",
+            "w_412_write_pinyin",
+            "w_423_write_pinyin",
+            "w_425_write_pinyin",
+            "w_422_write_pinyin",
+            "w_414_write_pinyin",
+            "w_427_write_pinyin",
+            "w_430_write_pinyin",
+            "w_420_write_pinyin",
+            "w_419_write_pinyin",
+            "w_418_write_pinyin",
+            "w_428_write_pinyin",
+            "w_415_write_pinyin",
+            "w_429_write_pinyin",
+            "w_417_write_pinyin",
+            "w_411_write_pinyin",
+            "w_416_write_pinyin",
+            "w_413_write_pinyin"
+          ],
+          "stats": {
+            "correct": 0,
+            "total": 38
+          }
         }
       },
       "crystalQuestPool": [
@@ -6192,5 +6239,5 @@
       ]
     }
   },
-  "updatedAt": 1796035416357
+  "updatedAt": 1796035429025
 }
