@@ -6006,22 +6006,22 @@
         "mastered": 0
       },
       "cookies": 1750,
-      "drinks": 20,
+      "drinks": 12,
       "mathTokens": 556,
       "correctStreak": 0,
       "lastPetUpdate": 1796216029184,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 3,
-      "gems": 47,
-      "stars": 4,
+      "gems": 13,
+      "stars": 5,
       "mathCounter": 2,
       "strokeCounter": 2,
       "strokeTokens": 97,
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 4,
-      "peepCounter": 1,
+      "activePeeps": 5,
+      "peepCounter": 4,
       "unlockedVideos": [
         "2026-03",
         "2026-04",
@@ -6199,5 +6199,5 @@
       ]
     }
   },
-  "updatedAt": 1796216163952
+  "updatedAt": 1796216165684
 }
