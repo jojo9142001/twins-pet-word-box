@@ -727,7 +727,7 @@
                 <button onclick="app.showView('view-menu')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-8 md:px-10 py-3 md:py-4 text-lg md:text-2xl rounded-full font-bold shadow-md">
                     返回主選單
                 </button>
-                <button id="btn-redeem-joke" onclick="app.promptRedeemJoke()" class="card-pop bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-extrabold shadow-lg border-2 border-pink-200 transition-all">
+                <button id="btn-redeem-joke" onclick="app.promptRedeemJoke()" class="hidden card-pop bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-extrabold shadow-lg border-2 border-pink-200 transition-all">
                     🎭 Joke Video 笑話短片 (0 ⭐)
                 </button>
             </div>
@@ -3000,15 +3000,11 @@ const getCrystalBallSVG = (isActive) => `
                 const unseen = EXTRA_JOKE_VIDEOS.filter(j => !unlocked.includes(j.id));
                 const availStars = this.getAvailableJokeStars(myData);
 
-                if (unseen.length === 0) {
-                    btn.className = "bg-purple-100 text-purple-600 px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-bold shadow-sm border-2 border-purple-200 transition-all";
-                    btn.innerHTML = `🎉 All Jokes Unlocked / 笑話全解鎖囉`;
-                } else if (availStars > 0) {
+                if (unseen.length > 0 && availStars > 0) {
                     btn.className = "card-pop bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-extrabold shadow-lg border-2 border-pink-200 transition-all animate-pulse";
                     btn.innerHTML = `🎭 Joke Video / 換笑話短片 (${availStars} ⭐)`;
                 } else {
-                    btn.className = "bg-gray-100 hover:bg-gray-200 text-gray-500 px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-bold shadow-sm border-2 border-gray-200 transition-all";
-                    btn.innerHTML = `🎭 Joke Video / 換笑話 (0 ⭐)`;
+                    btn.className = "hidden";
                 }
             },
 
@@ -3211,7 +3207,7 @@ const getCrystalBallSVG = (isActive) => `
                     isJoke: false
                 });
 
-                // 2. 右欄：爆笑極短片（已解鎖最新在前 + 未解鎖神秘鎖頭卡片在後）
+                // 2. 右欄：爆笑極短片（未解鎖最新神秘鎖頭卡片置頂 + 已解鎖最新在前）
                 const unlockedJokeIds = [...new Set(myData.unlockedJokes || [])];
                 const unlockedJokeItems = [...unlockedJokeIds]
                     .reverse()
@@ -3224,7 +3220,7 @@ const getCrystalBallSVG = (isActive) => `
                         const epLabel = epMatch ? epMatch[0] : `Ep.${EXTRA_JOKE_VIDEOS.indexOf(j) + 1}`;
                         return { id: j.id, title: `🔒 ${epLabel} 神秘笑話新片`, locked: true };
                     });
-                const jokeItems = [...unlockedJokeItems, ...lockedJokeItems];
+                const jokeItems = [...lockedJokeItems, ...unlockedJokeItems];
                 this._renderVideoColumn({
                     items: jokeItems,
                     listEl: document.getElementById('joke-video-list'),
