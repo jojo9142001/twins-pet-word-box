@@ -2009,6 +2009,22 @@ const getCrystalBallSVG = (isActive) => `
                     }
                     localStorage.setItem('patch_ian_l7_20261113', '1');
                 }
+
+                // 🌟 一次性校準：修復 12 月跨月偷跑解鎖（隱藏 2026-12 影片與歸零偷跑星星，其餘學習進度/餅乾/飲料/笑話皆保留）
+                if (!localStorage.getItem('patch_dec_reset_20261202')) {
+                    ['Enid', 'Ian'].forEach(name => {
+                        if (this.appData && this.appData[name]) {
+                            this.appData[name].stars = 0;
+                            this.appData[name].starsSpentOnJokes = 0;
+                            this.appData[name].lastResetMonth = '2026-12';
+                            if (Array.isArray(this.appData[name].unlockedVideos)) {
+                                this.appData[name].unlockedVideos = this.appData[name].unlockedVideos.filter(m => m !== '2026-12');
+                            }
+                        }
+                    });
+                    localStorage.setItem('leitner_twins_global', JSON.stringify(this.appData));
+                    localStorage.setItem('patch_dec_reset_20261202', '1');
+                }
                 
                 const currentMonth = this.getCurrentMonth();
                 ['Enid', 'Ian'].forEach(name => {
@@ -2031,8 +2047,8 @@ const getCrystalBallSVG = (isActive) => `
                     }
                     if (!this.appData[name].screenSessions) this.appData[name].screenSessions = {};
 
-                    // 1. 歷史月份永久保留於解鎖影片庫（3~10月）
-                    ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'].forEach(m => {
+                    // 1. 歷史月份永久保留於解鎖影片庫（3~11月）
+                    ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'].forEach(m => {
                         if (!this.appData[name].unlockedVideos.includes(m)) {
                             this.appData[name].unlockedVideos.push(m);
                         }
@@ -2213,10 +2229,27 @@ const getCrystalBallSVG = (isActive) => `
                         let hasLocalChanges = false;
                         let hasCloudChanges = false;
 
+                        const currentMonth = this.getCurrentMonth();
                         ['Enid', 'Ian'].forEach(name => {
                             if (!this.appData[name]) this.appData[name] = {};
                             const l = this.appData[name];
                             const c = cloudData[name] || {};
+
+                            // 0. 跨月同步防護：若本機或雲端停在上個月，先歸零該端上月星星與寶石，嚴禁上月星星復活灌入新月
+                            if (l.lastResetMonth && l.lastResetMonth !== currentMonth) {
+                                l.stars = 0;
+                                l.starsSpentOnJokes = 0;
+                                l.gems = 0;
+                                l.lastResetMonth = currentMonth;
+                                hasLocalChanges = true;
+                            }
+                            if (c.lastResetMonth && c.lastResetMonth !== currentMonth) {
+                                c.stars = 0;
+                                c.starsSpentOnJokes = 0;
+                                c.gems = 0;
+                                c.lastResetMonth = currentMonth;
+                                hasCloudChanges = true;
+                            }
 
                             // 1. 星星數與花費在笑話上的星星數合併（確保舊裝置不會把已花掉的星星蓋回來）
                             const lEarned = (l.stars || 0) + (l.starsSpentOnJokes || 0);
