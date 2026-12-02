@@ -2795,7 +2795,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1534,
+      "cookies": 1531,
       "drinks": 0,
       "mathTokens": 669,
       "correctStreak": 0,
@@ -2804,8 +2804,8 @@
       "mathCounter": 0,
       "strokeCounter": 2,
       "strokeTokens": 120,
-      "poopCounter": 1,
-      "gems": 22,
+      "poopCounter": 4,
+      "gems": 25,
       "stars": 5,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
@@ -6210,5 +6210,5 @@
       ]
     }
   },
-  "updatedAt": 1796218044021
+  "updatedAt": 1796218045444
 }
