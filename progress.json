@@ -2778,7 +2778,7 @@
       "strokeTokens": 150,
       "poopCounter": 0,
       "gems": 2,
-      "stars": 7,
+      "stars": 0,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
@@ -2793,8 +2793,7 @@
         "2026-09",
         "2026-10",
         "2026-08",
-        "2026-11",
-        "2026-12"
+        "2026-11"
       ],
       "lastResetMonth": "2026-12",
       "screenSessions": {
@@ -3085,7 +3084,7 @@
         "joke_01",
         "joke_02"
       ],
-      "starsSpentOnJokes": 2,
+      "starsSpentOnJokes": 0,
       "typoQuestPool": [
         1,
         6
@@ -5987,7 +5986,7 @@
       "petName": "Doggy",
       "poopCounter": 0,
       "gems": 12,
-      "stars": 7,
+      "stars": 0,
       "mathCounter": 1,
       "strokeCounter": 2,
       "strokeTokens": 96,
@@ -6004,8 +6003,7 @@
         "2026-09",
         "2026-10",
         "2026-08",
-        "2026-11",
-        "2026-12"
+        "2026-11"
       ],
       "lastResetMonth": "2026-12",
       "screenSessions": {
@@ -6167,11 +6165,11 @@
         "joke_01",
         "joke_02"
       ],
-      "starsSpentOnJokes": 2,
+      "starsSpentOnJokes": 0,
       "typoQuestPool": [
         8
       ]
     }
   },
-  "updatedAt": 1796131749898
+  "updatedAt": 1796171147956
 }
