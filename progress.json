@@ -6005,16 +6005,16 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1705,
+      "cookies": 1704,
       "drinks": 0,
       "mathTokens": 556,
       "correctStreak": 0,
       "lastPetUpdate": 1796216029184,
       "activePoops": 0,
       "petName": "Doggy",
-      "poopCounter": 3,
-      "gems": 49,
-      "stars": 6,
+      "poopCounter": 4,
+      "gems": 0,
+      "stars": 7,
       "mathCounter": 2,
       "strokeCounter": 2,
       "strokeTokens": 97,
@@ -6031,7 +6031,8 @@
         "2026-09",
         "2026-10",
         "2026-08",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
       "lastResetMonth": "2026-12",
       "screenSessions": {
@@ -6199,5 +6200,5 @@
       ]
     }
   },
-  "updatedAt": 1796216207913
+  "updatedAt": 1796216209922
 }
