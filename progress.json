@@ -2795,15 +2795,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1542,
+      "cookies": 1544,
       "drinks": 0,
       "mathTokens": 669,
       "correctStreak": 0,
-      "lastPetUpdate": 1796217989106,
+      "lastPetUpdate": 1796217993473,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 2,
-      "strokeTokens": 125,
+      "strokeTokens": 124,
       "poopCounter": 1,
       "gems": 1,
       "stars": 5,
@@ -3067,11 +3067,10 @@
         44,
         134,
         38,
-        245,
-        9
+        245
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 177,
+      "crystalStreakCount": 178,
       "idiomQuestPool": [
         12,
         3,
@@ -3088,7 +3087,21 @@
         "joke_02"
       ],
       "starsSpentOnJokes": 0,
-      "typoQuestPool": []
+      "typoQuestPool": [
+        7,
+        11,
+        0,
+        1,
+        6,
+        12,
+        9,
+        8,
+        3,
+        4,
+        10,
+        5,
+        2
+      ]
     },
     "Ian": {
       "wordsProgress": {
@@ -6201,5 +6214,5 @@
       ]
     }
   },
-  "updatedAt": 1796217991240
+  "updatedAt": 1796217996977
 }
