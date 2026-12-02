@@ -2799,13 +2799,13 @@
       "drinks": 0,
       "mathTokens": 672,
       "correctStreak": 0,
-      "lastPetUpdate": 1796217739873,
+      "lastPetUpdate": 1796217753557,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 2,
-      "strokeTokens": 141,
-      "poopCounter": 2,
-      "gems": 27,
+      "strokeTokens": 140,
+      "poopCounter": 4,
+      "gems": 29,
       "stars": 4,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
@@ -3081,11 +3081,10 @@
         60,
         217,
         205,
-        180,
-        190
+        180
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 161,
+      "crystalStreakCount": 162,
       "idiomQuestPool": [
         12,
         3,
@@ -6218,5 +6217,5 @@
       ]
     }
   },
-  "updatedAt": 1796217742030
+  "updatedAt": 1796217756022
 }
