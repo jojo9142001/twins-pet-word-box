@@ -2047,8 +2047,8 @@ const getCrystalBallSVG = (isActive) => `
                     }
                     if (!this.appData[name].screenSessions) this.appData[name].screenSessions = {};
 
-                    // 1. 歷史月份永久保留於解鎖影片庫（3~11月）
-                    ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'].forEach(m => {
+                    // 1. 歷史月份永久保留於解鎖影片庫（自動抓取所有早於當月的月份）
+                    Object.keys(MONTHLY_VIDEOS).filter(m => m < currentMonth).forEach(m => {
                         if (!this.appData[name].unlockedVideos.includes(m)) {
                             this.appData[name].unlockedVideos.push(m);
                         }
@@ -2135,8 +2135,8 @@ const getCrystalBallSVG = (isActive) => `
                 }
             },
 
-            // ☁️ 寫入 GitHub 雲端
-            pushToCloud: async function() {
+            // ☁️ 寫入 GitHub 雲端（含 409 SHA 衝突自動重試保護）
+            pushToCloud: async function(retryLeft = 1) {
                 const token = this.getToken();
                 const repo = this.getRepo();
                 if (!token || !repo) return false;
@@ -2163,10 +2163,9 @@ const getCrystalBallSVG = (isActive) => `
                         updatedAt: Date.now()
                     }, null, 2);
 
-                    const b64Content = this.utf8ToBase64(payloadStr);
                     const bodyData = {
                         message: `Auto sync progress ${new Date().toISOString()}`,
-                        content: b64Content
+                        content: this.utf8ToBase64(payloadStr)
                     };
                     if (sha) bodyData.sha = sha;
 
@@ -2183,10 +2182,12 @@ const getCrystalBallSVG = (isActive) => `
                     if (putRes.ok) {
                         this.showSyncToast("✨ 雲端同步完成 (GitHub)", 2500);
                         return true;
-                    } else {
-                        const errJson = await putRes.json().catch(() => ({}));
-                        throw new Error(errJson.message || ('Status ' + putRes.status));
                     }
+                    if (putRes.status === 409 && retryLeft > 0) {
+                        return await this.pushToCloud(retryLeft - 1);
+                    }
+                    const errJson = await putRes.json().catch(() => ({}));
+                    throw new Error(errJson.message || ('Status ' + putRes.status));
                 } catch (err) {
                     console.error('雲端寫入提示:', err);
                     this.showSyncToast("💾 進度已保存在本機", 2000);
@@ -2337,8 +2338,7 @@ const getCrystalBallSVG = (isActive) => `
                             });
                             c.wordsProgress = cProg;
 
-                            // 5. 換月標記合併：取最新月份
-                            const currentMonth = this.getCurrentMonth();
+                            // 5. 換月標記合併：取最新月份（currentMonth 已於外層取得）
                             if (c.lastResetMonth && (!l.lastResetMonth || c.lastResetMonth > l.lastResetMonth)) {
                                 l.lastResetMonth = c.lastResetMonth;
                                 hasCloudChanges = true;
@@ -2597,10 +2597,6 @@ const getCrystalBallSVG = (isActive) => `
                     this.saveData();
                 }
                 this.startLessonModeWithChoice('screen');
-            },
-
-            startLessonMode: function(lessonName) {
-                this.openLessonModeDialog(lessonName);
             },
 
             startLessonModeWithChoice: function(mode) {
