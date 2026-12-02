@@ -2796,10 +2796,10 @@
         "mastered": 0
       },
       "cookies": 1548,
-      "drinks": 3,
-      "mathTokens": 660,
+      "drinks": 4,
+      "mathTokens": 659,
       "correctStreak": 0,
-      "lastPetUpdate": 1796218226860,
+      "lastPetUpdate": 1796218233144,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 2,
@@ -6007,7 +6007,7 @@
         "mastered": 0
       },
       "cookies": 1600,
-      "drinks": 12,
+      "drinks": 13,
       "mathTokens": 556,
       "correctStreak": 0,
       "lastPetUpdate": 1796216535694,
@@ -6202,5 +6202,5 @@
       ]
     }
   },
-  "updatedAt": 1796218228915
+  "updatedAt": 1796218235199
 }
