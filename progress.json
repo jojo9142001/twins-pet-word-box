@@ -2795,17 +2795,17 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1541,
+      "cookies": 1534,
       "drinks": 0,
       "mathTokens": 669,
       "correctStreak": 0,
       "lastPetUpdate": 1796218032892,
-      "activePoops": 1,
+      "activePoops": 3,
       "mathCounter": 0,
       "strokeCounter": 2,
       "strokeTokens": 120,
-      "poopCounter": 4,
-      "gems": 15,
+      "poopCounter": 1,
+      "gems": 22,
       "stars": 5,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
@@ -6210,5 +6210,5 @@
       ]
     }
   },
-  "updatedAt": 1796218042244
+  "updatedAt": 1796218044021
 }
