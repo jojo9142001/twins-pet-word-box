@@ -765,9 +765,9 @@
                     </div>
                     <!-- 右欄：爆笑極短片 -->
                     <div class="bg-purple-50/40 rounded-2xl p-4 border-2 border-purple-100 flex flex-col">
-                        <h4 class="font-extrabold text-purple-700 text-lg md:text-xl mb-3 flex items-center justify-between">
-                            <span>🎭 爆笑極短片</span>
-                            <span id="joke-video-count" class="text-xs bg-purple-100 text-purple-600 px-2.5 py-0.5 rounded-full">0</span>
+                        <h4 class="font-extrabold text-purple-700 text-lg md:text-xl mb-3 flex items-center justify-between gap-2">
+                            <span class="whitespace-nowrap">🎭 爆笑極短片</span>
+                            <span id="joke-video-count" class="text-xs bg-purple-100 text-purple-600 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">0</span>
                         </h4>
                         <div id="joke-video-list" class="flex flex-col gap-2.5"></div>
                         <button id="joke-more-btn" onclick="app.toggleVideoMore('joke')" class="hidden mt-3 w-full bg-white hover:bg-purple-50 text-purple-600 border-2 border-purple-200 font-bold py-2 rounded-xl text-sm md:text-base transition"></button>
@@ -3218,14 +3218,14 @@ const getCrystalBallSVG = (isActive) => `
                     .map((j, idx) => {
                         const epMatch = j.title.match(/Ep\.\s*\d+/i);
                         const epLabel = epMatch ? epMatch[0] : `Ep.${EXTRA_JOKE_VIDEOS.indexOf(j) + 1}`;
-                        return { id: j.id, title: `🔒 ${epLabel} 神秘笑話新片`, locked: true };
+                        return { id: j.id, title: `🔒 ${epLabel} 神秘新片`, locked: true };
                     });
                 const jokeItems = [...lockedJokeItems, ...unlockedJokeItems];
                 this._renderVideoColumn({
                     items: jokeItems,
                     listEl: document.getElementById('joke-video-list'),
                     countEl: document.getElementById('joke-video-count'),
-                    countText: `收集進度 ${unlockedJokeItems.length} / ${EXTRA_JOKE_VIDEOS.length}`,
+                    countText: `${unlockedJokeItems.length} / ${EXTRA_JOKE_VIDEOS.length} 集`,
                     moreBtn: document.getElementById('joke-more-btn'),
                     expanded: this.videoExpandState.joke,
                     limit: LIMIT,
@@ -3249,8 +3249,8 @@ const getCrystalBallSVG = (isActive) => `
                 visibleItems.forEach(info => {
                     if (info.locked) {
                         const btn = document.createElement('button');
-                        btn.className = "w-full bg-gray-100/80 hover:bg-purple-50/70 border-2 border-dashed border-gray-300 text-gray-500 font-bold py-2.5 md:py-3 px-4 rounded-2xl flex items-center justify-between text-base md:text-lg transition text-left";
-                        btn.innerHTML = `<span class="truncate pr-2">${info.title}</span><span class="text-xs bg-gray-200 text-gray-600 px-2.5 py-1 rounded-full shrink-0">需 1⭐ 解鎖</span>`;
+                        btn.className = "w-full bg-gray-100/80 hover:bg-purple-50/70 border-2 border-dashed border-gray-300 text-gray-500 font-bold py-2.5 md:py-3 px-4 rounded-2xl flex items-center justify-between gap-2 text-base md:text-lg transition text-left";
+                        btn.innerHTML = `<span class="leading-snug">${info.title}</span><span class="text-xs bg-gray-200 text-gray-600 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">1⭐ 解鎖</span>`;
                         btn.onclick = () => this.promptRedeemJoke();
                         listEl.appendChild(btn);
                         return;
