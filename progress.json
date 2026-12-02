@@ -2800,12 +2800,12 @@
       "mathTokens": 658,
       "correctStreak": 0,
       "lastPetUpdate": 1796218237556,
-      "activePoops": 1,
+      "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 2,
       "strokeTokens": 112,
       "poopCounter": 3,
-      "gems": 12,
+      "gems": 13,
       "stars": 6,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
@@ -6202,5 +6202,5 @@
       ]
     }
   },
-  "updatedAt": 1796218247574
+  "updatedAt": 1796218250602
 }
