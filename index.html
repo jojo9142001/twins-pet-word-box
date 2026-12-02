@@ -3211,15 +3211,25 @@ const getCrystalBallSVG = (isActive) => `
                     isJoke: false
                 });
 
-                // 2. 右欄：爆笑極短片（最新解鎖在前）
-                const jokeItems = [...new Set(myData.unlockedJokes || [])]
+                // 2. 右欄：爆笑極短片（已解鎖最新在前 + 未解鎖神秘鎖頭卡片在後）
+                const unlockedJokeIds = [...new Set(myData.unlockedJokes || [])];
+                const unlockedJokeItems = [...unlockedJokeIds]
                     .reverse()
                     .map(id => EXTRA_JOKE_VIDEOS.find(j => j.id === id))
                     .filter(Boolean);
+                const lockedJokeItems = EXTRA_JOKE_VIDEOS
+                    .filter(j => !unlockedJokeIds.includes(j.id))
+                    .map((j, idx) => {
+                        const epMatch = j.title.match(/Ep\.\s*\d+/i);
+                        const epLabel = epMatch ? epMatch[0] : `Ep.${EXTRA_JOKE_VIDEOS.indexOf(j) + 1}`;
+                        return { id: j.id, title: `🔒 ${epLabel} 神秘笑話新片`, locked: true };
+                    });
+                const jokeItems = [...unlockedJokeItems, ...lockedJokeItems];
                 this._renderVideoColumn({
                     items: jokeItems,
                     listEl: document.getElementById('joke-video-list'),
                     countEl: document.getElementById('joke-video-count'),
+                    countText: `收集進度 ${unlockedJokeItems.length} / ${EXTRA_JOKE_VIDEOS.length}`,
                     moreBtn: document.getElementById('joke-more-btn'),
                     expanded: this.videoExpandState.joke,
                     limit: LIMIT,
@@ -3228,9 +3238,9 @@ const getCrystalBallSVG = (isActive) => `
                 });
             },
 
-            _renderVideoColumn: function({ items, listEl, countEl, moreBtn, expanded, limit, emptyText, isJoke }) {
+            _renderVideoColumn: function({ items, listEl, countEl, countText, moreBtn, expanded, limit, emptyText, isJoke }) {
                 if (!listEl) return;
-                if (countEl) countEl.innerText = items.length;
+                if (countEl) countEl.innerText = countText !== undefined ? countText : items.length;
                 listEl.innerHTML = '';
 
                 if (items.length === 0) {
@@ -3241,6 +3251,14 @@ const getCrystalBallSVG = (isActive) => `
 
                 const visibleItems = expanded ? items : items.slice(0, limit);
                 visibleItems.forEach(info => {
+                    if (info.locked) {
+                        const btn = document.createElement('button');
+                        btn.className = "w-full bg-gray-100/80 hover:bg-purple-50/70 border-2 border-dashed border-gray-300 text-gray-500 font-bold py-2.5 md:py-3 px-4 rounded-2xl flex items-center justify-between text-base md:text-lg transition text-left";
+                        btn.innerHTML = `<span class="truncate pr-2">${info.title}</span><span class="text-xs bg-gray-200 text-gray-600 px-2.5 py-1 rounded-full shrink-0">需 1⭐ 解鎖</span>`;
+                        btn.onclick = () => this.promptRedeemJoke();
+                        listEl.appendChild(btn);
+                        return;
+                    }
                     const btn = this.makeVideoButton(info);
                     if (isJoke) {
                         btn.className = "card-pop w-full bg-purple-50 hover:bg-purple-100 border-4 border-purple-300 text-purple-800 font-bold py-2.5 md:py-3 px-4 rounded-2xl flex items-center justify-between text-base md:text-lg shadow-sm text-left";
