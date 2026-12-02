@@ -2800,13 +2800,13 @@
       "mathTokens": 648,
       "correctStreak": 0,
       "lastPetUpdate": 1796218365909,
-      "activePoops": 2,
+      "activePoops": 1,
       "mathCounter": 0,
       "strokeCounter": 2,
       "strokeTokens": 111,
       "poopCounter": 1,
-      "gems": 49,
-      "stars": 6,
+      "gems": 0,
+      "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
@@ -2821,7 +2821,8 @@
         "2026-09",
         "2026-10",
         "2026-08",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
       "lastResetMonth": "2026-12",
       "screenSessions": {
@@ -6201,5 +6202,5 @@
       ]
     }
   },
-  "updatedAt": 1796218385565
+  "updatedAt": 1796218387084
 }
