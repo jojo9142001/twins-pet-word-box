@@ -2811,7 +2811,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1535,
+      "cookies": 1532,
       "drinks": 0,
       "mathTokens": 644,
       "correctStreak": 0,
@@ -2820,13 +2820,13 @@
       "mathCounter": 0,
       "strokeCounter": 0,
       "strokeTokens": 113,
-      "poopCounter": 1,
-      "gems": 13,
+      "poopCounter": 4,
+      "gems": 17,
       "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 1,
+      "activePeeps": 0,
       "peepCounter": 4,
       "unlockedVideos": [
         "2026-03",
@@ -6234,5 +6234,5 @@
       ]
     }
   },
-  "updatedAt": 1796303204824
+  "updatedAt": 1796303207642
 }
