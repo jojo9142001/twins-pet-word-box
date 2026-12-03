@@ -2822,7 +2822,7 @@
       "strokeTokens": 104,
       "poopCounter": 1,
       "gems": 4,
-      "stars": 8,
+      "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
@@ -3082,9 +3082,10 @@
       ],
       "unlockedJokes": [
         "joke_01",
-        "joke_02"
+        "joke_02",
+        "joke_03"
       ],
-      "starsSpentOnJokes": 0,
+      "starsSpentOnJokes": 1,
       "typoQuestPool": [
         7,
         11,
@@ -6225,5 +6226,5 @@
       ]
     }
   },
-  "updatedAt": 1796303407385
+  "updatedAt": 1796303417844
 }
