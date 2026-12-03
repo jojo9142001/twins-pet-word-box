@@ -2811,17 +2811,17 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1558,
+      "cookies": 1561,
       "drinks": 0,
       "mathTokens": 634,
       "correctStreak": 0,
-      "lastPetUpdate": 1796303956864,
+      "lastPetUpdate": 1796303965262,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 0,
-      "strokeTokens": 85,
-      "poopCounter": 3,
-      "gems": 30,
+      "strokeTokens": 84,
+      "poopCounter": 4,
+      "gems": 31,
       "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
@@ -3055,13 +3055,12 @@
         87
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 219,
+      "crystalStreakCount": 220,
       "idiomQuestPool": [
         12,
         3,
         21,
-        25,
-        2
+        25
       ],
       "unlockedJokes": [
         "joke_01",
@@ -6207,5 +6206,5 @@
       ]
     }
   },
-  "updatedAt": 1796303958983
+  "updatedAt": 1796303967380
 }
