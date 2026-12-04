@@ -810,8 +810,8 @@
             <input type="number" inputmode="numeric" pattern="[0-9]*" id="math-answer-input" class="w-32 md:w-40 text-center text-5xl md:text-6xl font-bold border-b-8 border-indigo-300 focus:outline-none focus:border-indigo-500 mb-6 pb-2 text-indigo-900 bg-gray-50 rounded-xl" placeholder="?" onkeypress="if(event.key==='Enter') app.checkMathAnswer()">
             <p id="math-feedback" class="text-red-500 text-xl md:text-2xl font-bold mb-6 md:mb-8 h-8"></p>
             <div class="flex gap-4">
-                <button onclick="toggleModal('math-modal', false)" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-xl md:text-2xl py-4 md:py-5 rounded-2xl">Later</button>
-                <button onclick="app.checkMathAnswer()" class="flex-[2] bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-2xl md:text-3xl py-4 md:py-5 rounded-2xl shadow-xl">Check!</button>
+                <button onclick="app.exitMathQuest()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-xl md:text-2xl py-4 md:py-5 rounded-2xl">Exit</button>
+                <button id="math-check-btn" onclick="app.checkMathAnswer()" class="flex-[2] bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-2xl md:text-3xl py-4 md:py-5 rounded-2xl shadow-xl">Check!</button>
             </div>
         </div>
     </div>
@@ -837,9 +837,8 @@
 
             <p id="stroke-feedback" class="text-red-500 text-lg md:text-xl font-bold mb-4 h-7"></p>
             
-            <div class="flex gap-3 justify-center">
-                <button onclick="app.deferStrokeQuest()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-800 font-bold text-base md:text-lg py-3 rounded-2xl transition">跳過這題 (Skip)</button>
-                <button onclick="app.exitStrokeQuest()" class="flex-1 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold text-base md:text-lg py-3 rounded-2xl transition">離開 (Exit)</button>
+            <div class="flex justify-center">
+                <button onclick="app.exitStrokeQuest()" class="w-full bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold text-base md:text-lg py-3 rounded-2xl transition">離開 (Exit)</button>
             </div>
         </div>
     </div>
@@ -3493,7 +3492,13 @@ const getCrystalBallSVG = (isActive) => `
             startMathQuest: function() {
                 unlockAudio();
                 let myData = this.appData[this.currentUser];
-                if (myData.mathTokens <= 0) return; 
+                if (myData.mathTokens <= 0) return;
+
+                if (this.mathNextTimer) {
+                    clearTimeout(this.mathNextTimer);
+                    this.mathNextTimer = null;
+                }
+                this.isMathSolvedWait = false;
 
                 // 除法出題範圍：除數與商皆為 3~9（九九乘法表內整除，已移除 1 與 2）
                 let divisor = Math.floor(Math.random() * 7) + 3;
@@ -3502,15 +3507,39 @@ const getCrystalBallSVG = (isActive) => `
                 this.currentMathAns = quotient;
 
                 document.getElementById('math-question').innerText = `${dividend} ÷ ${divisor} = ?`;
-                document.getElementById('math-answer-input').value = '';
-                document.getElementById('math-feedback').innerText = '';
+                const inputEl = document.getElementById('math-answer-input');
+                const checkBtn = document.getElementById('math-check-btn');
+                const feedback = document.getElementById('math-feedback');
+                if (inputEl) {
+                    inputEl.disabled = false;
+                    inputEl.value = '';
+                }
+                if (checkBtn) {
+                    checkBtn.disabled = false;
+                    checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                if (feedback) {
+                    feedback.className = "text-red-500 text-xl md:text-2xl font-bold mb-6 md:mb-8 h-8";
+                    feedback.innerText = '';
+                }
                 toggleModal('math-modal', true);
                 
-                setTimeout(() => document.getElementById('math-answer-input').focus(), 100);
+                setTimeout(() => { if (inputEl) inputEl.focus(); }, 100);
+            },
+
+            exitMathQuest: function() {
+                if (this.mathNextTimer) {
+                    clearTimeout(this.mathNextTimer);
+                    this.mathNextTimer = null;
+                }
+                this.isMathSolvedWait = false;
+                toggleModal('math-modal', false);
             },
 
             checkMathAnswer: function() {
+                if (this.isMathSolvedWait) return;
                 const inputEl = document.getElementById('math-answer-input');
+                const checkBtn = document.getElementById('math-check-btn');
                 const inputVal = inputEl.value.trim();
                 const feedback = document.getElementById('math-feedback');
                 
@@ -3521,6 +3550,13 @@ const getCrystalBallSVG = (isActive) => `
 
                 const input = parseInt(inputVal, 10);
                 if (input === this.currentMathAns) {
+                    this.isMathSolvedWait = true;
+                    if (inputEl) inputEl.disabled = true;
+                    if (checkBtn) {
+                        checkBtn.disabled = true;
+                        checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    }
+
                     let myData = this.appData[this.currentUser];
                     myData.mathTokens = Math.max(0, myData.mathTokens - 1);
                     
@@ -3533,9 +3569,25 @@ const getCrystalBallSVG = (isActive) => `
 
                     this.fireConfetti(true);
                     this.playMasterySound();
-                    toggleModal('math-modal', false);
-                    this.showModal('Team Success! ✨', 'Both Enid\'s cat and Ian\'s dog got a power drink! 🥛🥤', '🤝');
                     this.showStats();
+
+                    if (myData.mathTokens > 0) {
+                        if (feedback) {
+                            feedback.className = "text-emerald-600 text-xl md:text-2xl font-black mb-6 md:mb-8 h-8";
+                            feedback.innerText = "🎉 答對了！各 +1 🥛（即將下一題...）";
+                        }
+                        this.mathNextTimer = setTimeout(() => {
+                            this.mathNextTimer = null;
+                            this.startMathQuest();
+                        }, 1800);
+                    } else {
+                        this.mathNextTimer = setTimeout(() => {
+                            this.mathNextTimer = null;
+                            this.isMathSolvedWait = false;
+                            toggleModal('math-modal', false);
+                            this.showModal('Team Success! ✨', 'Both Enid\'s cat and Ian\'s dog got a power drink! 🥛🥤', '🤝');
+                        }, 1200);
+                    }
                 } else {
                     feedback.innerText = "Oops! Try again!";
                     inputEl.value = '';
