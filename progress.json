@@ -2843,6 +2843,7 @@
       "lastResetMonth": "2026-12",
       "screenSessions": {},
       "crystalQuestPool": [
+        113,
         233,
         261,
         393,
@@ -3266,8 +3267,7 @@
         304,
         308,
         256,
-        234,
-        113
+        234
       ],
       "crystalRound": 1,
       "unlockedJokes": [
@@ -6727,5 +6727,5 @@
       "starsSpentOnJokes": 2
     }
   },
-  "updatedAt": 1796348674004
+  "updatedAt": 1796348686862
 }
