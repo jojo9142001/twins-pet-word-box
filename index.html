@@ -837,8 +837,9 @@
 
             <p id="stroke-feedback" class="text-red-500 text-lg md:text-xl font-bold mb-4 h-7"></p>
             
-            <div class="flex justify-center">
-                <button onclick="app.deferStrokeQuest()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-700 font-bold text-base md:text-lg py-3 rounded-2xl transition">稍後再挑戰 (Later)</button>
+            <div class="flex gap-3 justify-center">
+                <button onclick="app.deferStrokeQuest()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-800 font-bold text-base md:text-lg py-3 rounded-2xl transition">跳過這題 (Skip)</button>
+                <button onclick="app.exitStrokeQuest()" class="flex-1 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold text-base md:text-lg py-3 rounded-2xl transition">離開 (Exit)</button>
             </div>
         </div>
     </div>
@@ -1301,7 +1302,31 @@
             { q: "冬天到了，高山上覆蓋著一層厚厚的白電。", wrong: "電", correct: "雪" },
             { q: "我一回到家就覺得非常口喝，一口氣喝光了一大杯開水。", wrong: "喝", correct: "渴" },
             { q: "天空飛過一群黑色的鳥鴉，發出啞啞的叫聲。", wrong: "鳥", correct: "烏" },
-            { q: "桌上有一個裝滿漂亮花朵的玻璃花餅。", wrong: "餅", correct: "瓶" }
+            { q: "桌上有一個裝滿漂亮花朵的玻璃花餅。", wrong: "餅", correct: "瓶" },
+            { q: "早上起床後，我習慣申個大懶腰再下床。", wrong: "申", correct: "伸" },
+            { q: "騎腳踏車出門時，一定要載好安全帽才安全。", wrong: "載", correct: "戴" },
+            { q: "玩完積木後，要把玩且放回盒子裡收好。", wrong: "且", correct: "具" },
+            { q: "走在路上要一貝往前看，才不會撞到東西。", wrong: "貝", correct: "直" },
+            { q: "這幾天天氣非常冷，真是一個塞冷的冬天。", wrong: "塞", correct: "寒" },
+            { q: "這本故事書的內容非常伸奇，我看得入迷了。", wrong: "伸", correct: "神" },
+            { q: "每天睡飽飽，早上才有元足的精神去上學。", wrong: "元", correct: "充" },
+            { q: "動物園裡的大像會用長長的鼻子噴水喔！", wrong: "像", correct: "象" },
+            { q: "我們全家一起柱在風景很美的小山坡上。", wrong: "柱", correct: "住" },
+            { q: "週末的時候，爸爸媽媽常會部我們去公園玩。", wrong: "部", correct: "陪" },
+            { q: "我會牢牢紀住媽媽叮嚀過我的每一句話。", wrong: "紀", correct: "記" },
+            { q: "這道數學題目很間單，我一下子就算出來了。", wrong: "間", correct: "簡" },
+            { q: "下課時，我最喜歡和好明友一起去操場跑步。", wrong: "明", correct: "朋" },
+            { q: "妹妹這次考試得了一百分，大家都說她很捧！", wrong: "捧", correct: "棒" },
+            { q: "老師常教導我們要學會感思，謝謝幫助自己的人。", wrong: "思", correct: "恩" },
+            { q: "哥哥最喜歡和同學在操場上打藍球了！", wrong: "藍", correct: "籃" },
+            { q: "微風輕輕地次過樹梢，帶來一陣涼爽的氣息。", wrong: "次", correct: "吹" },
+            { q: "我家就在前面這條安靜的小卷子裡面。", wrong: "卷", correct: "巷" },
+            { q: "夏天到了，市場裡賣著好多香甜多汁的忙果。", wrong: "忙", correct: "芒" },
+            { q: "隔壁的李淑叔人很好，每次見面都會笑著打招呼。", wrong: "淑", correct: "叔" },
+            { q: "那位穿花裙子的小姑浪笑得好開心。", wrong: "浪", correct: "娘" },
+            { q: "萬聖節派對上，我想打粉成帥氣的超級英雄！", wrong: "粉", correct: "扮" },
+            { q: "上公車後，我找到了一個靠窗的空坐位。", wrong: "坐", correct: "座" },
+            { q: "請大家排好隊，依序回到自己的拉置上。", wrong: "拉", correct: "位" }
         ];
 
         const HOMOPHONE_QUEST_DB = [
@@ -1531,7 +1556,7 @@
             {"q": "（　）到好點子", "ans": "想", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤˇ", "base": "ㄒㄧㄤ"},
             {"q": "穿過小（　）子", "ans": "巷", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
             {"q": "我的家（　）", "ans": "鄉", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤ", "base": "ㄒㄧㄤ"},
-            {"q": "公園石（　）", "ans": "象", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
+            {"q": "新聞裡的氣（　）預報說明天會下雨", "ans": "象", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
             {"q": "我們一起開心地合（　）留念", "ans": "相", "options": ["向", "香", "像", "享", "想", "巷", "鄉", "象", "相"], "pinyin": "ㄒㄧㄤ", "base": "ㄒㄧㄤ"},
             {"q": "（　）人走在路上", "ans": "行", "options": ["行", "幸"], "pinyin": "ㄒㄧㄥˊ", "base": "ㄒㄧㄥ"},
             {"q": "感到很（　）福", "ans": "幸", "options": ["行", "幸"], "pinyin": "ㄒㄧㄥˋ", "base": "ㄒㄧㄥ"},
@@ -1725,7 +1750,7 @@
             {"q": "這本童話故事書真（　）趣", "ans": "有", "options": ["游", "遊", "右", "友", "有", "又"], "pinyin": "ㄧㄡˇ", "base": "ㄧㄡ"},
             {"q": "今天在公園（　）遇見好朋友了", "ans": "又", "options": ["游", "遊", "右", "友", "有", "又"], "pinyin": "ㄧㄡˋ", "base": "ㄧㄡ"},
             {"q": "妹妹長得真（　）媽媽", "ans": "像", "options": ["像", "向", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
-            {"q": "下棋時棋盤上有紅色的相與黑色的（　）", "ans": "象", "options": ["像", "向", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
+            {"q": "動物園裡有一隻長鼻子的大（　）", "ans": "象", "options": ["像", "向", "象", "相"], "pinyin": "ㄒㄧㄤˋ", "base": "ㄒㄧㄤ"},
             {"q": "今天學校發生了好多有趣的（　）情", "ans": "事", "options": ["事", "是", "時", "識"], "pinyin": "ㄕˋ", "base": "ㄕ"},
             {"q": "多看書（　）個好習慣", "ans": "是", "options": ["事", "是", "時", "識"], "pinyin": "ㄕˋ", "base": "ㄕ"},
             {"q": "什麼（　）候可以去公園玩？", "ans": "時", "options": ["事", "是", "時", "識"], "pinyin": "ㄕˊ", "base": "ㄕ"},
@@ -3544,7 +3569,16 @@ const getCrystalBallSVG = (isActive) => `
                     clearInterval(this.typoCountdownTimer);
                     this.typoCountdownTimer = null;
                 }
+                if (this.strokeCooldownTimer) {
+                    clearInterval(this.strokeCooldownTimer);
+                    this.strokeCooldownTimer = null;
+                }
+                if (this.crystalNextTimer) {
+                    clearTimeout(this.crystalNextTimer);
+                    this.crystalNextTimer = null;
+                }
                 this.isTypoSolving = false;
+                this.isCrystalSolvedWait = false;
                 
                 // 判斷是否為「第 9 題找錯字」或「第 10 題成語特別關卡」
                 const solvedCount = (myData.crystalStreakCount || 0) + 1;
@@ -3728,22 +3762,67 @@ const getCrystalBallSVG = (isActive) => `
 
                 this.fireConfetti(true);
                 this.playMasterySound();
-                toggleModal('stroke-modal', false);
                 this.isTypoSolving = false;
-
-                const modalMsg = `火眼金睛抓出錯字「<b class="text-red-500 line-through">${quest.wrong}</b>」➔ 正確是「<b class="text-emerald-600 text-2xl">${quest.correct}</b>」！<br><br><span class="text-amber-600 font-bold text-xl">獲得 2 塊餅乾！🍪🍪</span>`;
-                this.showModal('找錯字成功！🔍✨', modalMsg, '🔍');
                 this.roomSpeech(`抓到錯字！🔍\n(+${cookiesEarned} 餅乾 🍪)`, "mega");
                 this.showStats();
+
+                if (myData.strokeTokens > 0) {
+                    this.isCrystalSolvedWait = true;
+                    const feedback = document.getElementById('stroke-feedback');
+                    if (feedback) {
+                        feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
+                        feedback.innerText = `🎉 找錯字成功！獲得 2 塊餅乾 🍪🍪（即將進入下一題...）`;
+                    }
+                    this.crystalNextTimer = setTimeout(() => {
+                        this.crystalNextTimer = null;
+                        this.startStrokeQuest();
+                    }, 1500);
+                } else {
+                    toggleModal('stroke-modal', false);
+                    const modalMsg = `火眼金睛抓出錯字「<b class="text-red-500 line-through">${quest.wrong}</b>」➔ 正確是「<b class="text-emerald-600 text-2xl">${quest.correct}</b>」！<br><br><span class="text-amber-600 font-bold text-xl">獲得 2 塊餅乾！🍪🍪</span>`;
+                    this.showModal('找錯字成功！🔍✨', modalMsg, '🔍');
+                }
             },
 
-            deferStrokeQuest: function() {
-                // 稍後再試
+            exitStrokeQuest: function() {
                 if (this.typoCountdownTimer) {
                     clearInterval(this.typoCountdownTimer);
                     this.typoCountdownTimer = null;
                 }
+                if (this.strokeCooldownTimer) {
+                    clearInterval(this.strokeCooldownTimer);
+                    this.strokeCooldownTimer = null;
+                }
+                if (this.crystalNextTimer) {
+                    clearTimeout(this.crystalNextTimer);
+                    this.crystalNextTimer = null;
+                }
                 this.isTypoSolving = false;
+                this.isCrystalSolvedWait = false;
+                toggleModal('stroke-modal', false);
+            },
+
+            deferStrokeQuest: function() {
+                // 跳過此題並留在做題模式
+                if (this.typoCountdownTimer) {
+                    clearInterval(this.typoCountdownTimer);
+                    this.typoCountdownTimer = null;
+                }
+                if (this.strokeCooldownTimer) {
+                    clearInterval(this.strokeCooldownTimer);
+                    this.strokeCooldownTimer = null;
+                }
+                if (this.crystalNextTimer) {
+                    clearTimeout(this.crystalNextTimer);
+                    this.crystalNextTimer = null;
+                }
+                this.isTypoSolving = false;
+
+                if (this.isCrystalSolvedWait) {
+                    this.isCrystalSolvedWait = false;
+                    this.startStrokeQuest();
+                    return;
+                }
 
                 let myData = this.appData[this.currentUser];
                 if (this.isCurrentQuestTypo) {
@@ -3765,27 +3844,46 @@ const getCrystalBallSVG = (isActive) => `
                         this.saveData();
                     }
                 }
-                toggleModal('stroke-modal', false);
+                if (myData && myData.strokeTokens > 0) {
+                    this.startStrokeQuest();
+                } else {
+                    toggleModal('stroke-modal', false);
+                }
             },
 
             checkStrokeAnswer: function(selectedText, clickedBtn) {
+                if (this.isCrystalSolvedWait) return;
                 const feedback = document.getElementById('stroke-feedback');
                 let myData = this.appData[this.currentUser];
                 
                 if (selectedText === this.currentStrokeAns) {
                     // 🎉 答對
+                    this.isCrystalSolvedWait = true;
+                    document.querySelectorAll('.stroke-opt-btn').forEach(btn => {
+                        btn.disabled = true;
+                        if (btn !== clickedBtn) btn.classList.add('opacity-40');
+                    });
+                    if (clickedBtn) {
+                        clickedBtn.classList.remove('bg-purple-50', 'bg-amber-50');
+                        clickedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                    }
+
                     myData.strokeTokens = Math.max(0, myData.strokeTokens - 1);
                     myData.crystalStreakCount = (myData.crystalStreakCount || 0) + 1;
 
                     let cookiesEarned = 2;
                     let modalMsg = "";
+                    let inlineMsg = "";
+                    let delayMs = 2000;
 
                     if (this.isCurrentQuestIdiom) {
                         cookiesEarned = 4; // 成語挑戰加碼 4 塊餅乾！
+                        delayMs = 2500;
                         if (myData.idiomQuestPool && myData.idiomQuestPool.length > 0) {
                             myData.idiomQuestPool.pop();
                         }
                         modalMsg = `太棒了！成語「<b class="text-amber-600 text-2xl">${this.currentStrokeAns}</b>」完全正確！<br><span class="text-gray-600 text-base">（${this.currentStrokeQuest.explain}）</span><br><br><span class="text-amber-600 font-bold text-xl">獲得雙倍大獎：4 塊餅乾！🍪🍪🍪🍪</span>`;
+                        inlineMsg = `🎉 答對了！+4 🍪（${this.currentStrokeQuest.explain}）`;
                     } else {
                         if (myData.crystalQuestPool && myData.crystalQuestPool.length > 0) {
                             myData.crystalQuestPool.pop();
@@ -3796,6 +3894,7 @@ const getCrystalBallSVG = (isActive) => `
                         if (isRoundComplete) {
                             modalMsg += `<br><br><span class="text-purple-700 font-bold">🎉 太讚了！已完成第 ${currentRound} 輪全部 425 題！即將開啟下一輪全新洗牌挑戰！</span>`;
                         }
+                        inlineMsg = `🎉 答對了！「${this.currentStrokeAns}」完全正確！+2 🍪（2 秒後下一題...）`;
                     }
 
                     myData.cookies = (myData.cookies || 0) + cookiesEarned;
@@ -3804,11 +3903,26 @@ const getCrystalBallSVG = (isActive) => `
                     this.fireConfetti(true);
                     this.playCookieSound();
                     this.playMasterySound();
-                    toggleModal('stroke-modal', false);
-
-                    this.showModal('水晶球魔法！🔮✨', modalMsg, '🔮');
                     this.roomSpeech(`水晶球力量！🔮\n(+${cookiesEarned} 餅乾 🍪)`, "mega");
                     this.showStats();
+
+                    if (myData.strokeTokens > 0) {
+                        if (feedback) {
+                            feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
+                            feedback.innerText = inlineMsg;
+                        }
+                        this.crystalNextTimer = setTimeout(() => {
+                            this.crystalNextTimer = null;
+                            this.startStrokeQuest();
+                        }, delayMs);
+                    } else {
+                        this.crystalNextTimer = setTimeout(() => {
+                            this.crystalNextTimer = null;
+                            this.isCrystalSolvedWait = false;
+                            toggleModal('stroke-modal', false);
+                            this.showModal('水晶球魔法！🔮✨', modalMsg, '🔮');
+                        }, 1200);
+                    }
 
                 } else {
                     // ❌ 答錯：啟動 5 秒倒數懲罰冷卻！
