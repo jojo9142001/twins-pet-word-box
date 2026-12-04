@@ -6153,7 +6153,7 @@
       "drinks": 60,
       "mathTokens": 545,
       "correctStreak": 0,
-      "lastPetUpdate": 1796392508522,
+      "lastPetUpdate": 1796392524952,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 0,
@@ -6341,5 +6341,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796392515107
+  "updatedAt": 1796392527283
 }
