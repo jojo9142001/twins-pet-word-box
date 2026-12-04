@@ -6123,6 +6123,10 @@
         "w_445_write_pinyin": {
           "box": 2,
           "nextReview": "2026-12-07"
+        },
+        "w_446_write_pinyin": {
+          "box": 1,
+          "nextReview": "2026-12-05"
         }
       },
       "stats": {
@@ -6325,5 +6329,5 @@
       ]
     }
   },
-  "updatedAt": 1796392011858
+  "updatedAt": 1796392066051
 }
