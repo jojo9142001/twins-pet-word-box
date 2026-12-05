@@ -2896,7 +2896,7 @@
         "mastered": 0
       },
       "cookies": 1634,
-      "drinks": 54,
+      "drinks": 55,
       "mathTokens": 641,
       "correctStreak": 0,
       "lastPetUpdate": 1796392512671,
@@ -6150,10 +6150,10 @@
         "mastered": 0
       },
       "cookies": 1644,
-      "drinks": 93,
-      "mathTokens": 516,
+      "drinks": 94,
+      "mathTokens": 515,
       "correctStreak": 0,
-      "lastPetUpdate": 1796465378359,
+      "lastPetUpdate": 1796465383892,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 2,
@@ -6341,5 +6341,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796465380766
+  "updatedAt": 1796465386117
 }
