@@ -6018,7 +6018,7 @@
         },
         "w_437_write_char": {
           "box": 1,
-          "nextReview": "2026-12-03"
+          "nextReview": "2026-12-05"
         },
         "w_438_write_char": {
           "box": 2,
@@ -6341,5 +6341,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796464524342
+  "updatedAt": 1796464603122
 }
