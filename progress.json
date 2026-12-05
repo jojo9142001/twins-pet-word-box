@@ -2895,15 +2895,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1691,
+      "cookies": 1693,
       "drinks": 61,
       "mathTokens": 648,
       "correctStreak": 0,
-      "lastPetUpdate": 1796466203204,
+      "lastPetUpdate": 1796466217321,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 2,
-      "strokeTokens": 46,
+      "strokeTokens": 45,
       "poopCounter": 0,
       "gems": 1,
       "stars": 7,
@@ -3099,8 +3099,47 @@
         307
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 268,
-      "idiomQuestPool": [],
+      "crystalStreakCount": 269,
+      "idiomQuestPool": [
+        10,
+        28,
+        22,
+        29,
+        17,
+        30,
+        3,
+        2,
+        18,
+        24,
+        25,
+        26,
+        4,
+        9,
+        33,
+        1,
+        7,
+        27,
+        21,
+        35,
+        8,
+        14,
+        0,
+        19,
+        5,
+        31,
+        37,
+        13,
+        6,
+        15,
+        34,
+        20,
+        12,
+        23,
+        36,
+        32,
+        16,
+        11
+      ],
       "unlockedJokes": [
         "joke_01",
         "joke_02",
@@ -3111,8 +3150,7 @@
       "typoQuestPool": [
         7,
         11,
-        0,
-        1
+        0
       ]
     },
     "Ian": {
@@ -6322,5 +6360,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796466205296
+  "updatedAt": 1796466219424
 }
