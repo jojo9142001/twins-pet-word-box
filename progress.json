@@ -6176,7 +6176,7 @@
       "petName": "Doggy",
       "poopCounter": 3,
       "gems": 1,
-      "stars": 8,
+      "stars": 7,
       "mathCounter": 0,
       "strokeCounter": 0,
       "strokeTokens": 105,
@@ -6353,11 +6353,12 @@
         "joke_01",
         "joke_02",
         "joke_03",
-        "joke_04"
+        "joke_04",
+        "joke_05"
       ],
-      "starsSpentOnJokes": 2,
+      "starsSpentOnJokes": 3,
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796638047847
+  "updatedAt": 1796638050548
 }
