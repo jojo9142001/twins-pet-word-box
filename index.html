@@ -2937,7 +2937,7 @@ const getCrystalBallSVG = (isActive) => `
                     myData.gems -= 50;
                     myData.stars += 1;
                     this.fireConfetti(true);
-                    this.playMasterySound();
+                    this.playStarUpSound();
 
                     const currentMonth = this.getCurrentMonth();
                     
@@ -3075,7 +3075,7 @@ const getCrystalBallSVG = (isActive) => `
                 this.saveData();
                 this.pushToCloud();
                 this.fireConfetti(true);
-                this.playMasterySound();
+                this.playJokeUnlockSound();
 
                 // 更新下方影片收藏清單
                 this.renderVideoCollections(myData);
@@ -3429,6 +3429,7 @@ const getCrystalBallSVG = (isActive) => `
             },
 
             playMasterySound: function() {
+                // 🏆 生字精熟 Box 5：C 大調 8-bit 凱旋號角 (1.4s)
                 this.playNotes([
                     [392.00, 0, 0.15, 'square', 0.15],
                     [523.25, 0.15, 0.15, 'square', 0.15],
@@ -3437,6 +3438,71 @@ const getCrystalBallSVG = (isActive) => `
                     [1046.50, 0.60, 0.8, 'square', 0.15],
                     [523.25, 0.60, 0.8, 'sine', 0.15],
                     [659.25, 0.60, 0.8, 'sine', 0.15]
+                ]);
+            },
+
+            playStarUpSound: function() {
+                // 💎 寶石升星：F 大調晶瑩星光閃爍 (1.4s)
+                this.playNotes([
+                    [349.23, 0, 0.15, 'triangle', 0.15],
+                    [440.00, 0.15, 0.15, 'triangle', 0.15],
+                    [523.25, 0.30, 0.15, 'triangle', 0.15],
+                    [698.46, 0.45, 0.15, 'sine', 0.15],
+                    [1046.50, 0.60, 0.8, 'sine', 0.16],
+                    [880.00, 0.60, 0.8, 'triangle', 0.13],
+                    [698.46, 0.60, 0.8, 'sine', 0.13]
+                ]);
+            },
+
+            playJokeUnlockSound: function() {
+                // 🎭 兌換笑話短片：G 大調俏皮喜劇開場 (1.4s)
+                this.playNotes([
+                    [392.00, 0, 0.15, 'triangle', 0.16],
+                    [493.88, 0.15, 0.15, 'triangle', 0.16],
+                    [587.33, 0.30, 0.15, 'triangle', 0.16],
+                    [739.99, 0.45, 0.15, 'triangle', 0.16],
+                    [783.99, 0.60, 0.8, 'triangle', 0.18],
+                    [587.33, 0.60, 0.8, 'sine', 0.14],
+                    [493.88, 0.60, 0.8, 'sine', 0.14]
+                ]);
+            },
+
+            playMathSuccessSound: function() {
+                // 🌳 M 小樹除法答對：D 大調爽朗能量躍動 (1.4s)
+                this.playNotes([
+                    [440.00, 0, 0.15, 'triangle', 0.16],
+                    [587.33, 0.15, 0.15, 'triangle', 0.16],
+                    [739.99, 0.30, 0.15, 'triangle', 0.16],
+                    [880.00, 0.45, 0.15, 'triangle', 0.16],
+                    [1174.66, 0.60, 0.8, 'triangle', 0.15],
+                    [739.99, 0.60, 0.8, 'sine', 0.14],
+                    [587.33, 0.60, 0.8, 'sine', 0.14]
+                ]);
+            },
+
+            playTypoSuccessSound: function() {
+                // 🔍 找錯字過關：E 大調神探破案號角 (1.4s)
+                this.playNotes([
+                    [493.88, 0, 0.15, 'sine', 0.16],
+                    [659.25, 0.15, 0.15, 'triangle', 0.16],
+                    [830.61, 0.30, 0.15, 'sine', 0.16],
+                    [987.77, 0.45, 0.15, 'triangle', 0.16],
+                    [1318.51, 0.60, 0.8, 'triangle', 0.15],
+                    [830.61, 0.60, 0.8, 'sine', 0.14],
+                    [659.25, 0.60, 0.8, 'sine', 0.14]
+                ]);
+            },
+
+            playCrystalSuccessSound: function() {
+                // 🔮 水晶球選字／成語答對：A 大調魔法水晶共鳴 (1.4s)
+                this.playNotes([
+                    [440.00, 0, 0.15, 'sine', 0.15],
+                    [554.37, 0.15, 0.15, 'sine', 0.15],
+                    [659.25, 0.30, 0.15, 'sine', 0.15],
+                    [880.00, 0.45, 0.15, 'triangle', 0.15],
+                    [1318.51, 0.60, 0.8, 'sine', 0.15],
+                    [1108.73, 0.60, 0.8, 'triangle', 0.13],
+                    [880.00, 0.60, 0.8, 'sine', 0.14]
                 ]);
             },
 
@@ -3568,7 +3634,7 @@ const getCrystalBallSVG = (isActive) => `
                     this.saveData();
 
                     this.fireConfetti(true);
-                    this.playMasterySound();
+                    this.playMathSuccessSound();
                     this.showStats();
 
                     if (myData.mathTokens > 0) {
@@ -3813,7 +3879,7 @@ const getCrystalBallSVG = (isActive) => `
                 this.saveData();
 
                 this.fireConfetti(true);
-                this.playMasterySound();
+                this.playTypoSuccessSound();
                 this.isTypoSolving = false;
                 this.roomSpeech(`抓到錯字！🔍\n(+${cookiesEarned} 餅乾 🍪)`, "mega");
                 this.showStats();
@@ -3954,7 +4020,7 @@ const getCrystalBallSVG = (isActive) => `
 
                     this.fireConfetti(true);
                     this.playCookieSound();
-                    this.playMasterySound();
+                    this.playCrystalSuccessSound();
                     this.roomSpeech(`水晶球力量！🔮\n(+${cookiesEarned} 餅乾 🍪)`, "mega");
                     this.showStats();
 
