@@ -6167,15 +6167,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1641,
+      "cookies": 1638,
       "drinks": 100,
       "mathTokens": 511,
       "correctStreak": 0,
       "lastPetUpdate": 1796638013695,
       "activePoops": 0,
       "petName": "Doggy",
-      "poopCounter": 1,
-      "gems": 43,
+      "poopCounter": 4,
+      "gems": 46,
       "stars": 7,
       "mathCounter": 0,
       "strokeCounter": 0,
@@ -6359,5 +6359,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796638032679
+  "updatedAt": 1796638034533
 }
