@@ -804,14 +804,22 @@
 
     </main>
 <div id="math-modal" class="hidden-view fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 px-4">
-        <div class="bg-white rounded-[2.5rem] p-8 md:p-10 max-w-md w-full text-center shadow-2xl border-8 border-indigo-400">
-            <h3 class="text-3xl md:text-4xl font-black text-indigo-700 mb-6">✨ Math Quest ✨</h3>
-            <div class="text-5xl md:text-6xl font-black text-gray-800 mb-8 md:mb-10 tracking-wider mt-4" id="math-question">56 ÷ 8 = ?</div>
-            <input type="number" inputmode="numeric" pattern="[0-9]*" id="math-answer-input" class="w-32 md:w-40 text-center text-5xl md:text-6xl font-bold border-b-8 border-indigo-300 focus:outline-none focus:border-indigo-500 mb-6 pb-2 text-indigo-900 bg-gray-50 rounded-xl" placeholder="?" onkeypress="if(event.key==='Enter') app.checkMathAnswer()">
-            <p id="math-feedback" class="text-red-500 text-xl md:text-2xl font-bold mb-6 md:mb-8 h-8"></p>
-            <div class="flex gap-4">
-                <button onclick="app.exitMathQuest()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-xl md:text-2xl py-4 md:py-5 rounded-2xl">Exit</button>
-                <button id="math-check-btn" onclick="app.checkMathAnswer()" class="flex-[2] bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-2xl md:text-3xl py-4 md:py-5 rounded-2xl shadow-xl">Check!</button>
+        <div class="bg-white rounded-[2.5rem] p-6 md:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto text-center shadow-2xl border-8 border-emerald-400">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl">🌳</span>
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-black text-emerald-700 tracking-wide">火眼金睛找錯字！</h3>
+                    <div id="math-round-info" class="text-xs md:text-sm font-bold text-emerald-700 bg-emerald-100 py-0.5 px-3 rounded-full inline-block mt-1">第 1 輪 · 剩餘 37 題</div>
+                </div>
+                <span class="text-3xl">🔍</span>
+            </div>
+            <p class="text-base md:text-lg text-emerald-600 font-bold mb-3">請直接點擊句子裡面藏著的【錯字】：</p>
+            <div class="bg-emerald-50 rounded-2xl p-5 mb-5 border-2 border-emerald-200 shadow-inner flex items-center justify-center min-h-[190px] md:min-h-[220px] overflow-x-auto max-w-full">
+                <div class="text-2xl md:text-3xl font-black text-gray-800 tracking-widest leading-loose select-none typo-mode" id="math-question" style="writing-mode: vertical-rl; text-align: start; margin: 0 auto;"></div>
+            </div>
+            <p id="math-feedback" class="text-red-500 text-lg md:text-xl font-bold mb-4 min-h-[1.75rem]"></p>
+            <div class="flex justify-center">
+                <button onclick="app.exitMathQuest()" class="w-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-base md:text-lg py-3 rounded-2xl transition">離開 (Exit)</button>
             </div>
         </div>
     </div>
@@ -3558,107 +3566,145 @@ const getCrystalBallSVG = (isActive) => `
             startMathQuest: function() {
                 unlockAudio();
                 let myData = this.appData[this.currentUser];
-                if (myData.mathTokens <= 0) return;
+                if (!myData.mathTokens || myData.mathTokens <= 0) return;
 
+                if (this.mathTypoTimer) {
+                    clearInterval(this.mathTypoTimer);
+                    this.mathTypoTimer = null;
+                }
                 if (this.mathNextTimer) {
                     clearTimeout(this.mathNextTimer);
                     this.mathNextTimer = null;
                 }
-                this.isMathSolvedWait = false;
+                this.isMathTypoSolving = false;
 
-                // 除法出題範圍：除數與商皆為 3~9（九九乘法表內整除，已移除 1 與 2）
-                let divisor = Math.floor(Math.random() * 7) + 3;
-                let quotient = Math.floor(Math.random() * 7) + 3;
-                let dividend = divisor * quotient;
-                this.currentMathAns = quotient;
+                if (!myData.typoQuestPool || !Array.isArray(myData.typoQuestPool) || myData.typoQuestPool.length === 0) {
+                    myData.typoQuestPool = this.shuffleArray(Array.from({ length: TYPO_QUEST_DB.length }, (_, i) => i));
+                    myData.typoRound = (myData.typoRound || 0) + 1;
+                    this.saveData();
+                }
 
-                document.getElementById('math-question').innerText = `${dividend} ÷ ${divisor} = ?`;
-                const inputEl = document.getElementById('math-answer-input');
-                const checkBtn = document.getElementById('math-check-btn');
+                const typoIdx = myData.typoQuestPool[myData.typoQuestPool.length - 1];
+                const quest = TYPO_QUEST_DB[typoIdx];
+                const targetWrongPos = quest.q.indexOf(quest.wrong);
+
+                const infoEl = document.getElementById('math-round-info');
+                if (infoEl) infoEl.innerText = `第 ${myData.typoRound || 1} 輪 · 剩餘 ${myData.typoQuestPool.length} 題`;
+
                 const feedback = document.getElementById('math-feedback');
-                if (inputEl) {
-                    inputEl.disabled = false;
-                    inputEl.value = '';
-                }
-                if (checkBtn) {
-                    checkBtn.disabled = false;
-                    checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                }
                 if (feedback) {
-                    feedback.className = "text-red-500 text-xl md:text-2xl font-bold mb-6 md:mb-8 h-8";
+                    feedback.className = "text-red-500 text-lg md:text-xl font-bold mb-4 min-h-[1.75rem]";
                     feedback.innerText = '';
                 }
+
+                const qEl = document.getElementById('math-question');
+                qEl.innerHTML = '';
+                Array.from(quest.q).forEach((ch, idx) => {
+                    if (/^[，。！？、；：「」『』（）\s]$/.test(ch)) {
+                        const span = document.createElement('span');
+                        span.innerText = ch;
+                        qEl.appendChild(span);
+                    } else {
+                        const charBtn = document.createElement('span');
+                        charBtn.className = 'typo-char-btn';
+                        charBtn.innerText = ch;
+                        charBtn.onclick = () => app.handleMathTypoClick(idx, targetWrongPos, charBtn, quest);
+                        qEl.appendChild(charBtn);
+                    }
+                });
+
                 toggleModal('math-modal', true);
-                
-                setTimeout(() => { if (inputEl) inputEl.focus(); }, 100);
+            },
+
+            handleMathTypoClick: function(clickedIdx, targetWrongPos, charEl, quest) {
+                if (this.isMathTypoSolving) return;
+                const feedback = document.getElementById('math-feedback');
+
+                if (clickedIdx === targetWrongPos) {
+                    this.isMathTypoSolving = true;
+                    this.playCookieSound();
+
+                    charEl.classList.remove('typo-char-btn');
+                    charEl.classList.add('typo-wrong-fixed');
+                    const correctBadge = document.createElement('span');
+                    correctBadge.className = 'typo-correct-pop';
+                    correctBadge.innerText = quest.correct;
+                    charEl.insertAdjacentElement('afterend', correctBadge);
+
+                    let secLeft = 5;
+                    if (feedback) {
+                        feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
+                        feedback.innerText = `✅ 找到了！正確字是「${quest.correct}」(${secLeft}秒後過關...)`;
+                    }
+
+                    this.mathTypoTimer = setInterval(() => {
+                        secLeft--;
+                        if (secLeft > 0) {
+                            if (feedback) feedback.innerText = `✅ 找到了！正確字是「${quest.correct}」(${secLeft}秒後過關...)`;
+                        } else {
+                            clearInterval(this.mathTypoTimer);
+                            this.mathTypoTimer = null;
+                            this.completeMathTypoQuest(quest);
+                        }
+                    }, 1000);
+                } else {
+                    charEl.classList.add('bg-red-100');
+                    setTimeout(() => charEl.classList.remove('bg-red-100'), 450);
+                    if (feedback) {
+                        feedback.className = "text-red-500 text-lg md:text-xl font-bold mb-4 min-h-[1.75rem]";
+                        feedback.innerText = `「${charEl.innerText}」字沒有寫錯喔，再找找看！`;
+                    }
+                }
+            },
+
+            completeMathTypoQuest: function(quest) {
+                let myData = this.appData[this.currentUser];
+                if (!myData) return;
+
+                myData.mathTokens = Math.max(0, (myData.mathTokens || 0) - 1);
+                if (myData.typoQuestPool && myData.typoQuestPool.length > 0) {
+                    myData.typoQuestPool.pop();
+                }
+
+                if (!this.appData['Enid']) this.appData['Enid'] = { drinks: 0 };
+                if (!this.appData['Ian']) this.appData['Ian'] = { drinks: 0 };
+
+                this.appData['Enid'].drinks += 1;
+                this.appData['Ian'].drinks += 1;
+                this.saveData();
+
+                this.fireConfetti(true);
+                this.playMathSuccessSound();
+                this.showStats();
+
+                if (myData.mathTokens > 0) {
+                    const feedback = document.getElementById('math-feedback');
+                    if (feedback) {
+                        feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
+                        feedback.innerText = `🎉 找錯字成功！各 +1 🥛（即將進入下一題...）`;
+                    }
+                    this.mathNextTimer = setTimeout(() => {
+                        this.mathNextTimer = null;
+                        this.startMathQuest();
+                    }, 1500);
+                } else {
+                    this.isMathTypoSolving = false;
+                    toggleModal('math-modal', false);
+                    this.showModal('Team Success! ✨', 'Both Enid\'s cat and Ian\'s dog got a power drink! 🥛🥤', '🤝');
+                }
             },
 
             exitMathQuest: function() {
+                if (this.mathTypoTimer) {
+                    clearInterval(this.mathTypoTimer);
+                    this.mathTypoTimer = null;
+                }
                 if (this.mathNextTimer) {
                     clearTimeout(this.mathNextTimer);
                     this.mathNextTimer = null;
                 }
-                this.isMathSolvedWait = false;
+                this.isMathTypoSolving = false;
                 toggleModal('math-modal', false);
-            },
-
-            checkMathAnswer: function() {
-                if (this.isMathSolvedWait) return;
-                const inputEl = document.getElementById('math-answer-input');
-                const checkBtn = document.getElementById('math-check-btn');
-                const inputVal = inputEl.value.trim();
-                const feedback = document.getElementById('math-feedback');
-                
-                if (inputVal === '') {
-                    feedback.innerText = "Please enter a number!";
-                    inputEl.focus(); return;
-                }
-
-                const input = parseInt(inputVal, 10);
-                if (input === this.currentMathAns) {
-                    this.isMathSolvedWait = true;
-                    if (inputEl) inputEl.disabled = true;
-                    if (checkBtn) {
-                        checkBtn.disabled = true;
-                        checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                    }
-
-                    let myData = this.appData[this.currentUser];
-                    myData.mathTokens = Math.max(0, myData.mathTokens - 1);
-                    
-                    if (!this.appData['Enid']) this.appData['Enid'] = { drinks: 0 };
-                    if (!this.appData['Ian']) this.appData['Ian'] = { drinks: 0 };
-
-                    this.appData['Enid'].drinks += 1;
-                    this.appData['Ian'].drinks += 1;
-                    this.saveData();
-
-                    this.fireConfetti(true);
-                    this.playMathSuccessSound();
-                    this.showStats();
-
-                    if (myData.mathTokens > 0) {
-                        if (feedback) {
-                            feedback.className = "text-emerald-600 text-xl md:text-2xl font-black mb-6 md:mb-8 h-8";
-                            feedback.innerText = "🎉 答對了！各 +1 🥛（即將下一題...）";
-                        }
-                        this.mathNextTimer = setTimeout(() => {
-                            this.mathNextTimer = null;
-                            this.startMathQuest();
-                        }, 1800);
-                    } else {
-                        this.mathNextTimer = setTimeout(() => {
-                            this.mathNextTimer = null;
-                            this.isMathSolvedWait = false;
-                            toggleModal('math-modal', false);
-                            this.showModal('Team Success! ✨', 'Both Enid\'s cat and Ian\'s dog got a power drink! 🥛🥤', '🤝');
-                        }, 1200);
-                    }
-                } else {
-                    feedback.innerText = "Oops! Try again!";
-                    inputEl.value = '';
-                    inputEl.focus();
-                }
             },
 
             shuffleArray: function(arr) {
@@ -3698,9 +3744,9 @@ const getCrystalBallSVG = (isActive) => `
                 this.isTypoSolving = false;
                 this.isCrystalSolvedWait = false;
                 
-                // 判斷是否為「第 9 題找錯字」或「第 10 題成語特別關卡」
+                // 判斷是否為「第 10 題成語特別關卡」（找錯字已移至 M 小樹）
                 const solvedCount = (myData.crystalStreakCount || 0) + 1;
-                const isTypoQuest = (solvedCount % 10 === 9);
+                const isTypoQuest = false;
                 const isIdiomQuest = (solvedCount % 10 === 0);
 
                 const progressEl = document.getElementById('stroke-round-info');
@@ -3800,7 +3846,7 @@ const getCrystalBallSVG = (isActive) => `
 
                     if (titleEl) titleEl.innerText = "水晶球同音選字魔法";
                     if (subtitleEl) subtitleEl.innerText = "選出（　）裡最適合的正確國字：";
-                    if (progressEl) progressEl.innerText = `第 ${myData.crystalRound || 1} 輪 · 剩餘 ${pool.length} 題 (逢 9 找錯字 · 逢 10 出成語)`;
+                    if (progressEl) progressEl.innerText = `第 ${myData.crystalRound || 1} 輪 · 剩餘 ${pool.length} 題 (逢 10 出成語)`;
 
                     const formattedQ = quest.q.replace(/（[　\s]*）/g, '<span class="crystal-blank">？</span>');
                     qEl.classList.remove('idiom-mode', 'typo-mode');
