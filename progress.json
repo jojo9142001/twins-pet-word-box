@@ -6039,8 +6039,8 @@
           "nextReview": "2026-12-05"
         },
         "w_438_write_char": {
-          "box": 2,
-          "nextReview": "2026-12-05"
+          "box": 3,
+          "nextReview": "2026-12-14"
         },
         "w_439_write_char": {
           "box": 1,
@@ -6167,7 +6167,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1647,
+      "cookies": 1648,
       "drinks": 100,
       "mathTokens": 510,
       "correctStreak": 0,
@@ -6177,8 +6177,8 @@
       "poopCounter": 2,
       "gems": 32,
       "stars": 7,
-      "mathCounter": 0,
-      "strokeCounter": 1,
+      "mathCounter": 1,
+      "strokeCounter": 2,
       "strokeTokens": 104,
       "hunger": 100,
       "happiness": 100,
@@ -6359,5 +6359,5 @@
       "typoQuestPool": []
     }
   },
-  "updatedAt": 1796637867370
+  "updatedAt": 1796637875915
 }
