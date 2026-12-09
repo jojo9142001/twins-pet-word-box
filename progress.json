@@ -6220,7 +6220,7 @@
       "drinks": 100,
       "mathTokens": 513,
       "correctStreak": 0,
-      "lastPetUpdate": 1796822064615,
+      "lastPetUpdate": 1796822096363,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 3,
@@ -6480,5 +6480,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796822095664
+  "updatedAt": 1796822098449
 }
