@@ -6190,6 +6190,10 @@
         "w_451_write_char": {
           "box": 1,
           "nextReview": "2026-12-10"
+        },
+        "w_452_write_char": {
+          "box": 1,
+          "nextReview": "2026-12-09"
         }
       },
       "stats": {
@@ -6460,5 +6464,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796821833441
+  "updatedAt": 1796821896007
 }
