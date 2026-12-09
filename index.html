@@ -1986,7 +1986,8 @@ const getCrystalBallSVG = (isActive) => `
             { id: "joke_02", title: "🍕 Ep.2 6 or 8 Pizza Slices? (披薩切幾片)", url: "https://youtu.be/xToGYNE18wY?si=XkPLm8XQTXsZveSR" },
             { id: "joke_03", title: "🪴 Ep.3 Garden Helper?! (神祕小幫手！)", url: "https://youtu.be/0DJcjVPzN8I?si=uXCccdsmYOUMUs-Y" },
             { id: "joke_04", title: "🍪 Ep.4 Mind Reader Cat?! (神祕的餅乾盒！)", url: "https://youtu.be/O0qiOcLRsvE?si=aj8OVIh-Ymltq_te" },
-            { id: "joke_05", title: "📝 Ep.5 Yummy Homework?! (美味的作業？！)", url: "https://youtu.be/DZBiDNsW8hI?si=qdwLsBiTm4nqLSDV" }
+            { id: "joke_05", title: "📝 Ep.5 Yummy Homework?! (美味的作業？！)", url: "https://youtu.be/DZBiDNsW8hI?si=qdwLsBiTm4nqLSDV" },
+            { id: "joke_06", title: "📸 Ep.6 Say What?! (拍照喊什麼？！)", url: "https://youtu.be/2xvvNL8kUYQ?si=mpvR98gJBSCOeJ-b", releaseAt: "2026-12-12" }
         ];
 
         // ==========================================
@@ -3056,6 +3057,12 @@ const getCrystalBallSVG = (isActive) => `
                 return btn;
             },
 
+            getAvailableJokeVideos: function() {
+                // 依台灣時區 (UTC+8) 取得 YYYY-MM-DD，過濾尚未到上架日的預約影片
+                const twNow = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+                return EXTRA_JOKE_VIDEOS.filter(j => !j.releaseAt || twNow >= j.releaseAt);
+            },
+
             getAvailableJokeStars: function(myData) {
                 return Math.max(0, (myData.stars || 0) - 7);
             },
@@ -3067,7 +3074,7 @@ const getCrystalBallSVG = (isActive) => `
                 if (!myData) return;
 
                 const unlocked = myData.unlockedJokes || [];
-                const unseen = EXTRA_JOKE_VIDEOS.filter(j => !unlocked.includes(j.id));
+                const unseen = this.getAvailableJokeVideos().filter(j => !unlocked.includes(j.id));
                 const availStars = this.getAvailableJokeStars(myData);
 
                 if (unseen.length > 0 && availStars > 0) {
@@ -3084,7 +3091,7 @@ const getCrystalBallSVG = (isActive) => `
                 if (!myData) return;
 
                 const unlocked = myData.unlockedJokes || [];
-                const unseen = EXTRA_JOKE_VIDEOS.filter(j => !unlocked.includes(j.id));
+                const unseen = this.getAvailableJokeVideos().filter(j => !unlocked.includes(j.id));
                 if (unseen.length === 0) {
                     this.showModal('🎉 All Caught Up!', 'You have unlocked all joke videos! Stay tuned for new episodes!<br><br>目前所有笑話短片都解鎖囉，敬請期待下一集！', '🎭');
                     return;
@@ -3109,7 +3116,7 @@ const getCrystalBallSVG = (isActive) => `
                 if (!myData) return;
 
                 if (!myData.unlockedJokes) myData.unlockedJokes = [];
-                const unseen = EXTRA_JOKE_VIDEOS.filter(j => !myData.unlockedJokes.includes(j.id));
+                const unseen = this.getAvailableJokeVideos().filter(j => !myData.unlockedJokes.includes(j.id));
                 const availStars = this.getAvailableJokeStars(myData);
                 if (unseen.length === 0 || availStars <= 0) return;
 
@@ -3277,17 +3284,18 @@ const getCrystalBallSVG = (isActive) => `
                     isJoke: false
                 });
 
-                // 2. 右欄：爆笑極短片（未解鎖最新神秘鎖頭卡片置頂 + 已解鎖最新在前）
+                // 2. 右欄：爆笑極短片（未解鎖最新神秘鎖頭卡片置頂 + 已解鎖最新在前，過濾預約上架）
+                const availableJokes = this.getAvailableJokeVideos();
                 const unlockedJokeIds = [...new Set(myData.unlockedJokes || [])];
                 const unlockedJokeItems = [...unlockedJokeIds]
                     .reverse()
-                    .map(id => EXTRA_JOKE_VIDEOS.find(j => j.id === id))
+                    .map(id => availableJokes.find(j => j.id === id))
                     .filter(Boolean);
-                const lockedJokeItems = EXTRA_JOKE_VIDEOS
+                const lockedJokeItems = availableJokes
                     .filter(j => !unlockedJokeIds.includes(j.id))
                     .map((j, idx) => {
                         const epMatch = j.title.match(/Ep\.\s*\d+/i);
-                        const epLabel = epMatch ? epMatch[0] : `Ep.${EXTRA_JOKE_VIDEOS.indexOf(j) + 1}`;
+                        const epLabel = epMatch ? epMatch[0] : `Ep.${availableJokes.indexOf(j) + 1}`;
                         return { id: j.id, title: `🔒 ${epLabel} 神秘新片`, locked: true };
                     });
                 const jokeItems = [...lockedJokeItems, ...unlockedJokeItems];
@@ -3295,7 +3303,7 @@ const getCrystalBallSVG = (isActive) => `
                     items: jokeItems,
                     listEl: document.getElementById('joke-video-list'),
                     countEl: document.getElementById('joke-video-count'),
-                    countText: `${unlockedJokeItems.length} / ${EXTRA_JOKE_VIDEOS.length} 集`,
+                    countText: `${unlockedJokeItems.length} / ${availableJokes.length} 集`,
                     moreBtn: document.getElementById('joke-more-btn'),
                     expanded: this.videoExpandState.joke,
                     limit: LIMIT,
