@@ -6216,11 +6216,11 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1678,
+      "cookies": 1680,
       "drinks": 100,
       "mathTokens": 513,
       "correctStreak": 0,
-      "lastPetUpdate": 1796822294729,
+      "lastPetUpdate": 1796822503962,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 3,
@@ -6228,7 +6228,7 @@
       "stars": 7,
       "mathCounter": 1,
       "strokeCounter": 2,
-      "strokeTokens": 92,
+      "strokeTokens": 91,
       "hunger": 100,
       "happiness": 100,
       "activePeeps": 0,
@@ -6345,11 +6345,10 @@
         248,
         418,
         172,
-        59,
-        101
+        59
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 334,
+      "crystalStreakCount": 335,
       "idiomQuestPool": [
         36,
         25,
@@ -6469,5 +6468,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796822296784
+  "updatedAt": 1796822506176
 }
