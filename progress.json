@@ -2923,7 +2923,7 @@
       "drinks": 42,
       "mathTokens": 654,
       "correctStreak": 0,
-      "lastPetUpdate": 1796727274559,
+      "lastPetUpdate": 1796821216383,
       "activePoops": 0,
       "mathCounter": 2,
       "strokeCounter": 2,
@@ -6456,5 +6456,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796821215382
+  "updatedAt": 1796821219043
 }
