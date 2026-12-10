@@ -6216,9 +6216,9 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1705,
+      "cookies": 1706,
       "drinks": 100,
-      "mathTokens": 521,
+      "mathTokens": 522,
       "correctStreak": 0,
       "lastPetUpdate": 1796907065817,
       "activePoops": 0,
@@ -6226,9 +6226,9 @@
       "poopCounter": 3,
       "gems": 3,
       "stars": 7,
-      "mathCounter": 2,
-      "strokeCounter": 3,
-      "strokeTokens": 97,
+      "mathCounter": 0,
+      "strokeCounter": 0,
+      "strokeTokens": 98,
       "hunger": 100,
       "happiness": 100,
       "activePeeps": 0,
@@ -6305,7 +6305,6 @@
         "27. 二上_第9課": {
           "total": 38,
           "remainingIds": [
-            "w_436_write_pinyin",
             "w_440_write_pinyin",
             "w_439_write_pinyin",
             "w_442_write_pinyin",
@@ -6320,7 +6319,7 @@
             "w_445_write_pinyin"
           ],
           "stats": {
-            "correct": 25,
+            "correct": 26,
             "total": 38
           }
         }
@@ -6490,5 +6489,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796907524564
+  "updatedAt": 1796907533573
 }
