@@ -6197,19 +6197,19 @@
         },
         "w_451_write_char": {
           "box": 1,
-          "nextReview": "2026-12-10"
+          "nextReview": "2026-12-12"
         },
         "w_452_write_char": {
           "box": 1,
-          "nextReview": "2026-12-09"
+          "nextReview": "2026-12-12"
         },
         "w_453_write_char": {
           "box": 1,
-          "nextReview": "2026-12-09"
+          "nextReview": "2026-12-12"
         },
         "w_454_write_char": {
           "box": 1,
-          "nextReview": "2026-12-09"
+          "nextReview": "2026-12-12"
         },
         "w_455_write_char": {
           "box": 2,
@@ -6468,5 +6468,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796908383852
+  "updatedAt": 1796945638019
 }
