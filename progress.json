@@ -2957,6 +2957,53 @@
             "correct": 38,
             "total": 38
           }
+        },
+        "27. 二上_第9課": {
+          "total": 38,
+          "remainingIds": [
+            "w_438_write_char",
+            "w_441_write_char",
+            "w_436_write_char",
+            "w_431_write_char",
+            "w_432_write_char",
+            "w_440_write_char",
+            "w_448_write_char",
+            "w_443_write_char",
+            "w_442_write_char",
+            "w_434_write_char",
+            "w_437_write_char",
+            "w_444_write_char",
+            "w_445_write_char",
+            "w_435_write_char",
+            "w_446_write_char",
+            "w_433_write_char",
+            "w_439_write_char",
+            "w_447_write_char",
+            "w_436_write_pinyin",
+            "w_435_write_pinyin",
+            "w_432_write_pinyin",
+            "w_450_write_pinyin",
+            "w_434_write_pinyin",
+            "w_440_write_pinyin",
+            "w_449_write_pinyin",
+            "w_437_write_pinyin",
+            "w_448_write_pinyin",
+            "w_433_write_pinyin",
+            "w_439_write_pinyin",
+            "w_443_write_pinyin",
+            "w_441_write_pinyin",
+            "w_446_write_pinyin",
+            "w_444_write_pinyin",
+            "w_442_write_pinyin",
+            "w_438_write_pinyin",
+            "w_445_write_pinyin",
+            "w_431_write_pinyin",
+            "w_447_write_pinyin"
+          ],
+          "stats": {
+            "correct": 0,
+            "total": 38
+          }
         }
       },
       "crystalQuestPool": [
@@ -6460,5 +6507,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796907963702
+  "updatedAt": 1796907984333
 }
