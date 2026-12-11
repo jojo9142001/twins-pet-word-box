@@ -2948,10 +2948,10 @@
         "mastered": 0
       },
       "cookies": 1771,
-      "drinks": 71,
-      "mathTokens": 665,
+      "drinks": 72,
+      "mathTokens": 664,
       "correctStreak": 0,
-      "lastPetUpdate": 1796997299588,
+      "lastPetUpdate": 1796997346522,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 3,
@@ -3272,8 +3272,7 @@
         17,
         33,
         51,
-        44,
-        29
+        44
       ],
       "typoRound": 1
     },
@@ -6345,7 +6344,7 @@
         "mastered": 0
       },
       "cookies": 1750,
-      "drinks": 128,
+      "drinks": 129,
       "mathTokens": 503,
       "correctStreak": 0,
       "lastPetUpdate": 1796996831539,
@@ -6567,5 +6566,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796997302139
+  "updatedAt": 1796997348755
 }
