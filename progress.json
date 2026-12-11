@@ -2948,10 +2948,10 @@
         "mastered": 0
       },
       "cookies": 1767,
-      "drinks": 65,
-      "mathTokens": 671,
+      "drinks": 66,
+      "mathTokens": 670,
       "correctStreak": 0,
-      "lastPetUpdate": 1796997081955,
+      "lastPetUpdate": 1796997127870,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 3,
@@ -3206,8 +3206,7 @@
       "starsSpentOnJokes": 3,
       "typoQuestPool": [
         7,
-        11,
-        0
+        11
       ]
     },
     "Ian": {
@@ -6278,7 +6277,7 @@
         "mastered": 0
       },
       "cookies": 1750,
-      "drinks": 122,
+      "drinks": 123,
       "mathTokens": 503,
       "correctStreak": 0,
       "lastPetUpdate": 1796996831539,
@@ -6500,5 +6499,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1796997084079
+  "updatedAt": 1796997130178
 }
