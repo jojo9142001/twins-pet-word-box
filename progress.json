@@ -2920,7 +2920,7 @@
         "mastered": 0
       },
       "cookies": 1750,
-      "drinks": 63,
+      "drinks": 64,
       "mathTokens": 667,
       "correctStreak": 0,
       "lastPetUpdate": 1796908381733,
@@ -6253,10 +6253,10 @@
         "mastered": 0
       },
       "cookies": 1750,
-      "drinks": 120,
-      "mathTokens": 505,
+      "drinks": 121,
+      "mathTokens": 504,
       "correctStreak": 0,
-      "lastPetUpdate": 1796996787921,
+      "lastPetUpdate": 1796996804754,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 3,
@@ -6471,11 +6471,10 @@
         7,
         46,
         31,
-        14,
-        32
+        14
       ],
       "typoRound": 1
     }
   },
-  "updatedAt": 1796996789985
+  "updatedAt": 1796996806778
 }
