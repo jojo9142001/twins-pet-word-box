@@ -6327,8 +6327,8 @@
           "nextReview": "2026-12-13"
         },
         "w_461_write_char": {
-          "box": 2,
-          "nextReview": "2026-12-15"
+          "box": 3,
+          "nextReview": "2026-12-20"
         },
         "w_462_write_char": {
           "box": 2,
@@ -6343,7 +6343,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1763,
+      "cookies": 1764,
       "drinks": 122,
       "mathTokens": 508,
       "correctStreak": 0,
@@ -6353,9 +6353,9 @@
       "poopCounter": 4,
       "gems": 1,
       "stars": 7,
-      "mathCounter": 0,
-      "strokeCounter": 3,
-      "strokeTokens": 92,
+      "mathCounter": 1,
+      "strokeCounter": 0,
+      "strokeTokens": 93,
       "hunger": 100,
       "happiness": 100,
       "activePeeps": 0,
@@ -6562,5 +6562,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797131026153
+  "updatedAt": 1797131044790
 }
