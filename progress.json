@@ -3058,7 +3058,7 @@
       "strokeTokens": 72,
       "poopCounter": 0,
       "gems": 5,
-      "stars": 8,
+      "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
@@ -3300,9 +3300,10 @@
         "joke_03",
         "joke_04",
         "joke_05",
-        "joke_06"
+        "joke_06",
+        "joke_07"
       ],
-      "starsSpentOnJokes": 4,
+      "starsSpentOnJokes": 5,
       "typoQuestPool": [
         58,
         36,
@@ -6748,5 +6749,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797255599609
+  "updatedAt": 1797255601064
 }
