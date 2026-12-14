@@ -3057,12 +3057,12 @@
       "strokeCounter": 3,
       "strokeTokens": 72,
       "poopCounter": 0,
-      "gems": 4,
+      "gems": 5,
       "stars": 8,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 1,
+      "activePeeps": 0,
       "peepCounter": 1,
       "unlockedVideos": [
         "2026-03",
@@ -6748,5 +6748,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797255596563
+  "updatedAt": 1797255599609
 }
