@@ -3037,6 +3037,10 @@
         "w_469_write_pinyin": {
           "box": 2,
           "nextReview": "2026-12-17"
+        },
+        "w_470_write_pinyin": {
+          "box": 1,
+          "nextReview": "2026-12-14"
         }
       },
       "stats": {
@@ -6645,5 +6649,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797253510022
+  "updatedAt": 1797253530399
 }
