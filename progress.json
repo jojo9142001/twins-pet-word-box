@@ -2965,20 +2965,24 @@
         "w_451_write_pinyin": {
           "box": 2,
           "nextReview": "2026-12-17"
+        },
+        "w_452_write_pinyin": {
+          "box": 2,
+          "nextReview": "2026-12-17"
         }
       },
       "stats": {
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1817,
+      "cookies": 1818,
       "drinks": 55,
       "mathTokens": 678,
       "correctStreak": 0,
       "lastPetUpdate": 1797253019133,
       "activePoops": 0,
-      "mathCounter": 1,
-      "strokeCounter": 1,
+      "mathCounter": 2,
+      "strokeCounter": 2,
       "strokeTokens": 68,
       "poopCounter": 0,
       "gems": 0,
@@ -6573,5 +6577,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797253154834
+  "updatedAt": 1797253165521
 }
