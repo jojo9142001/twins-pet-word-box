@@ -4,6 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎒 My Pet's Word Box 🏰</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="app-version" content="20261215-110301">
+    <script>
+        (function() {
+            try {
+                if (!/^https?:$/i.test(location.protocol)) return;
+                var localMeta = document.querySelector('meta[name="app-version"]');
+                var localVer = localMeta ? localMeta.getAttribute('content') : '';
+                if (!localVer || sessionStorage.getItem('app_reloaded_ver') === localVer) return;
+                fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+                    .then(function(r) { return r.ok ? r.text() : ''; })
+                    .then(function(html) {
+                        if (!html) return;
+                        var m = html.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+                        var remoteVer = m ? m[1] : '';
+                        if (remoteVer && remoteVer !== localVer && sessionStorage.getItem('app_reloaded_ver') !== remoteVer) {
+                            sessionStorage.setItem('app_reloaded_ver', remoteVer);
+                            var url = new URL(location.href);
+                            url.searchParams.set('v', remoteVer);
+                            location.replace(url.toString());
+                        }
+                    })
+                    .catch(function() {});
+            } catch (e) {}
+        })();
+    </script>
 
 
 <script src="https://cdn.tailwindcss.com"></script>
