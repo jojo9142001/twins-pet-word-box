@@ -3057,7 +3057,7 @@
       "hunger": 100,
       "happiness": 100,
       "gems": 5,
-      "lastPetUpdate": 1797314798253,
+      "lastPetUpdate": 1797314901959,
       "petName": "White Cat",
       "unlockedVideos": [
         "2026-03",
@@ -6304,5 +6304,5 @@
       ]
     }
   },
-  "updatedAt": 1797314884493
+  "updatedAt": 1797314904150
 }
