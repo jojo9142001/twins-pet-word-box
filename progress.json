@@ -6286,7 +6286,8 @@
       "activePoops": 0,
       "activePeeps": 0,
       "miniGameUsedLogs": [
-        1797308719354
+        1797308719354,
+        1797313129961
       ],
       "notes": [
         {
@@ -6295,9 +6296,16 @@
           "color": "bg-pink-100 border-pink-300",
           "sticker": "⭐",
           "date": "12/15"
+        },
+        {
+          "id": 1797313129961,
+          "text": "✓ Finish today's quiz\n✓ i love today\n✓ happy day",
+          "color": "bg-pink-100 border-pink-300",
+          "sticker": "🌈",
+          "date": "12/15"
         }
       ]
     }
   },
-  "updatedAt": 1797312966783
+  "updatedAt": 1797313130623
 }
