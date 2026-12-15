@@ -6258,7 +6258,7 @@
       "correctStreak": 0,
       "hunger": 100,
       "happiness": 100,
-      "gems": 5,
+      "gems": 7,
       "lastPetUpdate": 1797308573982,
       "petName": "White Dog",
       "unlockedVideos": [
@@ -6284,8 +6284,20 @@
       ],
       "screenSessions": {},
       "activePoops": 0,
-      "activePeeps": 0
+      "activePeeps": 0,
+      "miniGameUsedLogs": [
+        1797308719354
+      ],
+      "notes": [
+        {
+          "id": 1797308719354,
+          "text": "aloha",
+          "color": "bg-pink-100 border-pink-300",
+          "sticker": "⭐",
+          "date": "12/15"
+        }
+      ]
     }
   },
-  "updatedAt": 1797308576039
+  "updatedAt": 1797308720014
 }
