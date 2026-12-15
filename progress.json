@@ -6259,7 +6259,7 @@
       "hunger": 100,
       "happiness": 100,
       "gems": 7,
-      "lastPetUpdate": 1797313723188,
+      "lastPetUpdate": 1797314532184,
       "petName": "White Dog",
       "unlockedVideos": [
         "2026-03",
@@ -6307,5 +6307,5 @@
       ]
     }
   },
-  "updatedAt": 1797313725148
+  "updatedAt": 1797314534235
 }
