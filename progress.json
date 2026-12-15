@@ -6287,10 +6287,19 @@
       "activePeeps": 0,
       "miniGameUsedLogs": [
         1797308719354,
-        1797313129961
+        1797313129961,
+        1797314689556
       ],
-      "notes": []
+      "notes": [
+        {
+          "id": 1797314689556,
+          "text": "✓ Finish today's quiz ⭐",
+          "color": "bg-yellow-100 border-yellow-300",
+          "sticker": "⭐",
+          "date": "12/15"
+        }
+      ]
     }
   },
-  "updatedAt": 1797314633796
+  "updatedAt": 1797314690789
 }
