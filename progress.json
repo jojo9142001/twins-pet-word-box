@@ -6512,8 +6512,8 @@
           "nextReview": "2026-12-17"
         },
         "w_464_write_pinyin": {
-          "box": 2,
-          "nextReview": "2026-12-17"
+          "box": 1,
+          "nextReview": "2026-12-15"
         },
         "w_465_write_pinyin": {
           "box": 2,
@@ -6749,5 +6749,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797339372784
+  "updatedAt": 1797339430278
 }
