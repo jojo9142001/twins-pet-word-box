@@ -444,14 +444,30 @@
               display: inline-flex;
               align-items: center;
               justify-content: center;
-              padding: 2px 3px;
-              border-radius: 8px;
+              font-size: 1.75rem;
+              line-height: 1.4;
+              padding: 6px 8px;
+              margin: 4px 3px;
+              min-width: 2.5rem;
+              border-radius: 12px;
               cursor: pointer;
               transition: background-color 0.15s, transform 0.15s;
+          }
+          @media (min-width: 768px) {
+              .typo-char-btn {
+                  font-size: 2.1rem;
+                  padding: 8px 10px;
+                  margin: 5px 4px;
+              }
           }
           .typo-char-btn:hover {
               background-color: #ede9fe;
               transform: scale(1.1);
+          }
+          .typo-char-locked {
+              opacity: 0.55;
+              cursor: not-allowed !important;
+              pointer-events: none;
           }
           .typo-wrong-fixed {
               color: #dc2626 !important;
@@ -3641,6 +3657,11 @@ const getCrystalBallSVG = (isActive) => `
                     clearInterval(this.mathTypoTimer);
                     this.mathTypoTimer = null;
                 }
+                if (this.mathTypoCooldownTimer) {
+                    clearTimeout(this.mathTypoCooldownTimer);
+                    this.mathTypoCooldownTimer = null;
+                }
+                this.isMathTypoCooldown = false;
                 if (this.mathNextTimer) {
                     clearTimeout(this.mathNextTimer);
                     this.mathNextTimer = null;
@@ -3686,7 +3707,7 @@ const getCrystalBallSVG = (isActive) => `
             },
 
             handleMathTypoClick: function(clickedIdx, targetWrongPos, charEl, quest) {
-                if (this.isMathTypoSolving) return;
+                if (this.isMathTypoSolving || this.isMathTypoCooldown) return;
                 const feedback = document.getElementById('math-feedback');
 
                 if (clickedIdx === targetWrongPos) {
@@ -3700,7 +3721,7 @@ const getCrystalBallSVG = (isActive) => `
                     correctBadge.innerText = quest.correct;
                     charEl.insertAdjacentElement('afterend', correctBadge);
 
-                    let secLeft = 5;
+                    let secLeft = 2;
                     if (feedback) {
                         feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
                         feedback.innerText = `✅ 找到了！正確字是「${quest.correct}」(${secLeft}秒後過關...)`;
@@ -3717,12 +3738,22 @@ const getCrystalBallSVG = (isActive) => `
                         }
                     }, 1000);
                 } else {
+                    this.isMathTypoCooldown = true;
                     charEl.classList.add('bg-red-100');
-                    setTimeout(() => charEl.classList.remove('bg-red-100'), 450);
+                    const allBtns = document.querySelectorAll('#math-question .typo-char-btn');
+                    allBtns.forEach(b => b.classList.add('typo-char-locked'));
+
                     if (feedback) {
                         feedback.className = "text-red-500 text-lg md:text-xl font-bold mb-4 min-h-[1.75rem]";
-                        feedback.innerText = `「${charEl.innerText}」字沒有寫錯喔，再找找看！`;
+                        feedback.innerText = `「${charEl.innerText}」字沒有寫錯喔，請仔細看題目！(1秒後可再點)`;
                     }
+
+                    this.mathTypoCooldownTimer = setTimeout(() => {
+                        this.mathTypoCooldownTimer = null;
+                        this.isMathTypoCooldown = false;
+                        charEl.classList.remove('bg-red-100');
+                        allBtns.forEach(b => b.classList.remove('typo-char-locked'));
+                    }, 1000);
                 }
             },
 
@@ -3768,6 +3799,11 @@ const getCrystalBallSVG = (isActive) => `
                     clearInterval(this.mathTypoTimer);
                     this.mathTypoTimer = null;
                 }
+                if (this.mathTypoCooldownTimer) {
+                    clearTimeout(this.mathTypoCooldownTimer);
+                    this.mathTypoCooldownTimer = null;
+                }
+                this.isMathTypoCooldown = false;
                 if (this.mathNextTimer) {
                     clearTimeout(this.mathNextTimer);
                     this.mathNextTimer = null;
@@ -3809,6 +3845,10 @@ const getCrystalBallSVG = (isActive) => `
                 if (this.crystalNextTimer) {
                     clearTimeout(this.crystalNextTimer);
                     this.crystalNextTimer = null;
+                }
+                if (this.crystalCountdownTimer) {
+                    clearInterval(this.crystalCountdownTimer);
+                    this.crystalCountdownTimer = null;
                 }
                 this.isTypoSolving = false;
                 this.isCrystalSolvedWait = false;
@@ -4030,6 +4070,10 @@ const getCrystalBallSVG = (isActive) => `
                     clearTimeout(this.crystalNextTimer);
                     this.crystalNextTimer = null;
                 }
+                if (this.crystalCountdownTimer) {
+                    clearInterval(this.crystalCountdownTimer);
+                    this.crystalCountdownTimer = null;
+                }
                 this.isTypoSolving = false;
                 this.isCrystalSolvedWait = false;
                 toggleModal('stroke-modal', false);
@@ -4048,6 +4092,10 @@ const getCrystalBallSVG = (isActive) => `
                 if (this.crystalNextTimer) {
                     clearTimeout(this.crystalNextTimer);
                     this.crystalNextTimer = null;
+                }
+                if (this.crystalCountdownTimer) {
+                    clearInterval(this.crystalCountdownTimer);
+                    this.crystalCountdownTimer = null;
                 }
                 this.isTypoSolving = false;
 
@@ -4106,17 +4154,19 @@ const getCrystalBallSVG = (isActive) => `
 
                     let cookiesEarned = 2;
                     let modalMsg = "";
-                    let inlineMsg = "";
-                    let delayMs = 2000;
+                    const getInlineMsg = (sec) => {
+                        if (this.isCurrentQuestIdiom) {
+                            return `🎉 答對了！+4 🍪（${this.currentStrokeQuest.explain} · ${sec} 秒後下一題...）`;
+                        }
+                        return `🎉 答對了！「${this.currentStrokeAns}」完全正確！+2 🍪（${sec} 秒後下一題...）`;
+                    };
 
                     if (this.isCurrentQuestIdiom) {
                         cookiesEarned = 4; // 成語挑戰加碼 4 塊餅乾！
-                        delayMs = 2500;
                         if (myData.idiomQuestPool && myData.idiomQuestPool.length > 0) {
                             myData.idiomQuestPool.pop();
                         }
                         modalMsg = `太棒了！成語「<b class="text-amber-600 text-2xl">${this.currentStrokeAns}</b>」完全正確！<br><span class="text-gray-600 text-base">（${this.currentStrokeQuest.explain}）</span><br><br><span class="text-amber-600 font-bold text-xl">獲得雙倍大獎：4 塊餅乾！🍪🍪🍪🍪</span>`;
-                        inlineMsg = `🎉 答對了！+4 🍪（${this.currentStrokeQuest.explain}）`;
                     } else {
                         if (myData.crystalQuestPool && myData.crystalQuestPool.length > 0) {
                             myData.crystalQuestPool.pop();
@@ -4125,9 +4175,8 @@ const getCrystalBallSVG = (isActive) => `
                         const currentRound = myData.crystalRound || 1;
                         modalMsg = `太厲害了！選對了國字「<b class="text-purple-600 text-2xl">${this.currentStrokeAns}</b>」！<br><br><span class="text-amber-600 font-bold text-xl">獲得 2 塊餅乾！🍪🍪</span>`;
                         if (isRoundComplete) {
-                            modalMsg += `<br><br><span class="text-purple-700 font-bold">🎉 太讚了！已完成第 ${currentRound} 輪全部 425 題！即將開啟下一輪全新洗牌挑戰！</span>`;
+                            modalMsg += `<br><br><span class="text-purple-700 font-bold">🎉 太讚了！已完成第 ${currentRound} 輪全部 ${HOMOPHONE_QUEST_DB.length} 題！即將開啟下一輪全新洗牌挑戰！</span>`;
                         }
-                        inlineMsg = `🎉 答對了！「${this.currentStrokeAns}」完全正確！+2 🍪（2 秒後下一題...）`;
                     }
 
                     myData.cookies = (myData.cookies || 0) + cookiesEarned;
@@ -4140,14 +4189,21 @@ const getCrystalBallSVG = (isActive) => `
                     this.showStats();
 
                     if (myData.strokeTokens > 0) {
+                        let secLeft = 2;
                         if (feedback) {
                             feedback.className = "text-emerald-600 text-lg md:text-xl font-black mb-4 min-h-[1.75rem]";
-                            feedback.innerText = inlineMsg;
+                            feedback.innerText = getInlineMsg(secLeft);
                         }
-                        this.crystalNextTimer = setTimeout(() => {
-                            this.crystalNextTimer = null;
-                            this.startStrokeQuest();
-                        }, delayMs);
+                        this.crystalCountdownTimer = setInterval(() => {
+                            secLeft--;
+                            if (secLeft > 0) {
+                                if (feedback) feedback.innerText = getInlineMsg(secLeft);
+                            } else {
+                                clearInterval(this.crystalCountdownTimer);
+                                this.crystalCountdownTimer = null;
+                                this.startStrokeQuest();
+                            }
+                        }, 1000);
                     } else {
                         this.crystalNextTimer = setTimeout(() => {
                             this.crystalNextTimer = null;
