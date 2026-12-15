@@ -2148,7 +2148,7 @@
         },
         "w_353_write_char": {
           "box": 3,
-          "nextReview": "2026-11-02"
+          "nextReview": "2026-12-19"
         },
         "w_346_write_char": {
           "box": 3,
@@ -3047,29 +3047,252 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "stars": 7,
-      "starsSpentOnJokes": 5,
-      "lastResetMonth": "2026-12",
       "cookies": 1835,
       "drinks": 30,
-      "mathTokens": 0,
+      "mathTokens": 684,
       "correctStreak": 0,
+      "lastPetUpdate": 1797255577550,
+      "activePoops": 0,
+      "mathCounter": 1,
+      "strokeCounter": 3,
+      "strokeTokens": 72,
+      "poopCounter": 0,
+      "gems": 5,
+      "stars": 7,
+      "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
-      "gems": 5,
-      "lastPetUpdate": 1797314901959,
-      "petName": "White Cat",
+      "activePeeps": 0,
+      "peepCounter": 1,
       "unlockedVideos": [
         "2026-03",
         "2026-04",
         "2026-05",
         "2026-06",
         "2026-07",
-        "2026-08",
         "2026-09",
         "2026-10",
+        "2026-08",
         "2026-11",
         "2026-12"
+      ],
+      "lastResetMonth": "2026-12",
+      "screenSessions": {
+        "26. 二上_第8課": {
+          "total": 38,
+          "remainingIds": [],
+          "stats": {
+            "correct": 38,
+            "total": 38
+          }
+        },
+        "27. 二上_第9課": {
+          "total": 38,
+          "remainingIds": [],
+          "stats": {
+            "correct": 38,
+            "total": 38
+          }
+        }
+      },
+      "crystalQuestPool": [
+        181,
+        215,
+        37,
+        398,
+        27,
+        326,
+        361,
+        236,
+        292,
+        401,
+        271,
+        308,
+        374,
+        68,
+        363,
+        214,
+        417,
+        252,
+        35,
+        383,
+        83,
+        173,
+        123,
+        174,
+        246,
+        261,
+        298,
+        10,
+        28,
+        299,
+        235,
+        210,
+        241,
+        377,
+        305,
+        400,
+        14,
+        197,
+        189,
+        23,
+        262,
+        357,
+        345,
+        170,
+        324,
+        78,
+        304,
+        267,
+        7,
+        385,
+        183,
+        311,
+        54,
+        182,
+        362,
+        204,
+        244,
+        162,
+        203,
+        70,
+        414,
+        66,
+        283,
+        40,
+        282,
+        151,
+        4,
+        75,
+        386,
+        199,
+        340,
+        193,
+        188,
+        392,
+        231,
+        279,
+        274,
+        333,
+        116,
+        412,
+        3,
+        233,
+        251,
+        122,
+        413,
+        72,
+        64,
+        276,
+        110,
+        140,
+        287,
+        137,
+        211,
+        80,
+        329,
+        8,
+        0,
+        257,
+        109,
+        335,
+        130,
+        98,
+        296,
+        157,
+        369,
+        367,
+        286,
+        21,
+        158,
+        250,
+        272,
+        408,
+        346,
+        127,
+        389,
+        165,
+        228,
+        297,
+        405,
+        315,
+        371,
+        219,
+        47,
+        124,
+        2,
+        240,
+        133,
+        100,
+        115,
+        132,
+        366,
+        332,
+        208,
+        351,
+        313,
+        293,
+        11,
+        108,
+        102,
+        125,
+        90,
+        153,
+        166,
+        256,
+        378,
+        316,
+        136,
+        388,
+        284,
+        365,
+        289,
+        118,
+        175,
+        77,
+        169,
+        370
+      ],
+      "crystalRound": 1,
+      "crystalStreakCount": 275,
+      "idiomQuestPool": [
+        10,
+        28,
+        22,
+        29,
+        17,
+        30,
+        3,
+        2,
+        18,
+        24,
+        25,
+        26,
+        4,
+        9,
+        33,
+        1,
+        7,
+        27,
+        21,
+        35,
+        8,
+        14,
+        0,
+        19,
+        5,
+        31,
+        37,
+        13,
+        6,
+        15,
+        34,
+        20,
+        12,
+        23,
+        36,
+        32,
+        16
       ],
       "unlockedJokes": [
         "joke_01",
@@ -3080,156 +3303,82 @@
         "joke_06",
         "joke_07"
       ],
-      "screenSessions": {},
-      "activePoops": 0,
-      "activePeeps": 0
+      "starsSpentOnJokes": 5,
+      "typoQuestPool": [
+        58,
+        36,
+        30,
+        25,
+        43,
+        41,
+        15,
+        35,
+        4,
+        27,
+        47,
+        10,
+        59,
+        9,
+        12,
+        40,
+        69,
+        65,
+        39,
+        6,
+        26,
+        66,
+        21,
+        42,
+        61,
+        20,
+        13,
+        37,
+        22,
+        62,
+        63,
+        38,
+        7,
+        70,
+        28,
+        14,
+        16,
+        72,
+        64,
+        32,
+        55,
+        52,
+        56,
+        11,
+        24,
+        54,
+        0,
+        67,
+        45,
+        8,
+        50,
+        23,
+        31,
+        1,
+        49,
+        5,
+        2,
+        34,
+        68,
+        71,
+        53,
+        3,
+        46,
+        18,
+        57,
+        19,
+        17,
+        33,
+        51
+      ],
+      "typoRound": 1
     },
     "Ian": {
       "wordsProgress": {
-        "w_17_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-30"
-        },
-        "w_11_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-19"
-        },
-        "w_15_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-30"
-        },
-        "w_16_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-30"
-        },
-        "w_12_write_char": {
-          "box": 5,
-          "nextReview": null
-        },
-        "w_18_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-05"
-        },
-        "w_19_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-29"
-        },
-        "w_13_write_char": {
-          "box": 4,
-          "nextReview": "2026-12-23"
-        },
-        "w_14_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-28"
-        },
-        "w_13_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-12-02"
-        },
-        "w_11_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-12-19"
-        },
-        "w_19_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-12-05"
-        },
-        "w_14_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-12-05"
-        },
-        "w_17_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-29"
-        },
-        "w_18_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-29"
-        },
-        "w_12_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-12-06"
-        },
-        "w_15_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-30"
-        },
-        "w_16_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-28"
-        },
-        "w_22_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-30"
-        },
-        "w_20_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-29"
-        },
-        "w_25_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-12"
-        },
-        "w_27_write_char": {
-          "box": 4,
-          "nextReview": "2026-12-17"
-        },
-        "w_26_write_char": {
-          "box": 2,
-          "nextReview": "2026-03-31"
-        },
-        "w_23_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-26"
-        },
-        "w_24_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-05"
-        },
-        "w_28_write_char": {
-          "box": 4,
-          "nextReview": "2026-12-17"
-        },
-        "w_30_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-04"
-        },
-        "w_21_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-04"
-        },
-        "w_29_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-06"
-        },
-        "w_28_write_pinyin": {
-          "box": 2,
-          "nextReview": "2026-03-31"
-        },
-        "w_267_write_char": {
-          "box": 3,
-          "nextReview": "2026-10-11"
-        },
-        "w_266_write_char": {
-          "box": 5,
-          "nextReview": null
-        },
-        "w_255_write_char": {
-          "box": 5,
-          "nextReview": null
-        },
-        "w_270_write_char": {
-          "box": 5,
-          "nextReview": null
-        },
-        "w_257_write_char": {
-          "box": 5,
-          "nextReview": null
-        },
-        "w_264_write_char": {
-          "box": 3,
-          "nextReview": "2026-10-22"
-        },
         "w_8_write_char": {
           "box": 5,
           "nextReview": null
@@ -3692,7 +3841,7 @@
         },
         "w_136_write_char": {
           "box": 3,
-          "nextReview": "2026-10-30"
+          "nextReview": "2026-11-16"
         },
         "w_135_write_char": {
           "box": 5,
@@ -3940,7 +4089,7 @@
         },
         "w_168_write_char": {
           "box": 3,
-          "nextReview": "2026-10-22"
+          "nextReview": "2026-11-14"
         },
         "w_162_write_char": {
           "box": 5,
@@ -4056,7 +4205,7 @@
         },
         "w_190_write_char": {
           "box": 3,
-          "nextReview": "2026-10-28"
+          "nextReview": "2026-11-14"
         },
         "w_186_write_char": {
           "box": 5,
@@ -4076,7 +4225,7 @@
         },
         "w_184_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-14"
         },
         "w_176_write_char": {
           "box": 3,
@@ -4092,7 +4241,7 @@
         },
         "w_187_write_char": {
           "box": 3,
-          "nextReview": "2026-10-22"
+          "nextReview": "2026-11-16"
         },
         "w_181_write_char": {
           "box": 5,
@@ -4164,11 +4313,11 @@
         },
         "w_193_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-16"
         },
         "w_197_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-16"
         },
         "w_206_write_char": {
           "box": 5,
@@ -4192,7 +4341,7 @@
         },
         "w_199_write_char": {
           "box": 3,
-          "nextReview": "2026-10-29"
+          "nextReview": "2026-11-13"
         },
         "w_198_write_char": {
           "box": 5,
@@ -4200,11 +4349,11 @@
         },
         "w_194_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-15"
         },
         "w_201_write_char": {
           "box": 3,
-          "nextReview": "2026-10-22"
+          "nextReview": "2026-11-14"
         },
         "w_195_write_char": {
           "box": 3,
@@ -4424,7 +4573,7 @@
         },
         "w_231_write_char": {
           "box": 3,
-          "nextReview": "2026-10-28"
+          "nextReview": "2026-11-13"
         },
         "w_225_write_char": {
           "box": 3,
@@ -4440,7 +4589,7 @@
         },
         "w_223_write_char": {
           "box": 3,
-          "nextReview": "2026-10-29"
+          "nextReview": "2026-11-13"
         },
         "w_226_write_char": {
           "box": 5,
@@ -4572,11 +4721,11 @@
         },
         "w_250_write_char": {
           "box": 3,
-          "nextReview": "2026-10-30"
+          "nextReview": "2026-11-15"
         },
         "w_244_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-16"
         },
         "w_254_write_char": {
           "box": 3,
@@ -4596,7 +4745,7 @@
         },
         "w_245_write_char": {
           "box": 3,
-          "nextReview": "2026-09-18"
+          "nextReview": "2026-11-14"
         },
         "w_249_write_char": {
           "box": 5,
@@ -4670,9 +4819,17 @@
           "box": 5,
           "nextReview": null
         },
+        "w_255_write_char": {
+          "box": 5,
+          "nextReview": null
+        },
         "w_256_write_char": {
           "box": 3,
-          "nextReview": "2026-10-31"
+          "nextReview": "2026-11-16"
+        },
+        "w_257_write_char": {
+          "box": 5,
+          "nextReview": null
         },
         "w_268_write_char": {
           "box": 3,
@@ -4690,13 +4847,25 @@
           "box": 3,
           "nextReview": "2026-10-30"
         },
+        "w_270_write_char": {
+          "box": 5,
+          "nextReview": null
+        },
         "w_269_write_char": {
           "box": 5,
           "nextReview": null
         },
+        "w_264_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-14"
+        },
         "w_261_write_char": {
           "box": 3,
-          "nextReview": "2026-10-30"
+          "nextReview": "2026-11-16"
+        },
+        "w_267_write_char": {
+          "box": 3,
+          "nextReview": "2026-10-11"
         },
         "w_258_write_char": {
           "box": 5,
@@ -4707,6 +4876,10 @@
           "nextReview": null
         },
         "w_265_write_char": {
+          "box": 5,
+          "nextReview": null
+        },
+        "w_266_write_char": {
           "box": 5,
           "nextReview": null
         },
@@ -4812,7 +4985,7 @@
         },
         "w_272_write_char": {
           "box": 3,
-          "nextReview": "2026-10-13"
+          "nextReview": "2026-11-14"
         },
         "w_279_write_char": {
           "box": 3,
@@ -4928,7 +5101,7 @@
         },
         "w_298_write_char": {
           "box": 3,
-          "nextReview": "2026-11-08"
+          "nextReview": "2026-11-16"
         },
         "w_289_write_char": {
           "box": 3,
@@ -4984,7 +5157,7 @@
         },
         "w_299_write_char": {
           "box": 3,
-          "nextReview": "2026-11-08"
+          "nextReview": "2026-11-15"
         },
         "w_303_write_char": {
           "box": 5,
@@ -5088,7 +5261,7 @@
         },
         "w_321_write_char": {
           "box": 3,
-          "nextReview": "2026-10-13"
+          "nextReview": "2026-11-15"
         },
         "w_316_write_char": {
           "box": 3,
@@ -5392,7 +5565,7 @@
         },
         "w_355_write_char": {
           "box": 3,
-          "nextReview": "2026-11-02"
+          "nextReview": "2026-11-16"
         },
         "w_352_write_char": {
           "box": 3,
@@ -5400,7 +5573,7 @@
         },
         "w_353_write_char": {
           "box": 3,
-          "nextReview": "2026-11-02"
+          "nextReview": "2026-11-15"
         },
         "w_358_write_char": {
           "box": 3,
@@ -5672,7 +5845,7 @@
         },
         "w_399_write_char": {
           "box": 2,
-          "nextReview": "2026-11-15"
+          "nextReview": "2026-11-13"
         },
         "w_400_write_char": {
           "box": 3,
@@ -5789,6 +5962,126 @@
         "w_408_write_char": {
           "box": 3,
           "nextReview": "2026-12-05"
+        },
+        "w_17_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-30"
+        },
+        "w_11_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-19"
+        },
+        "w_15_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-30"
+        },
+        "w_16_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-30"
+        },
+        "w_12_write_char": {
+          "box": 5,
+          "nextReview": null
+        },
+        "w_18_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-05"
+        },
+        "w_19_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-29"
+        },
+        "w_13_write_char": {
+          "box": 4,
+          "nextReview": "2026-12-23"
+        },
+        "w_14_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-28"
+        },
+        "w_13_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-12-02"
+        },
+        "w_11_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-12-19"
+        },
+        "w_19_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-12-05"
+        },
+        "w_14_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-12-05"
+        },
+        "w_17_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-11-29"
+        },
+        "w_18_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-11-29"
+        },
+        "w_12_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-12-06"
+        },
+        "w_15_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-11-30"
+        },
+        "w_16_write_pinyin": {
+          "box": 3,
+          "nextReview": "2026-11-28"
+        },
+        "w_22_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-30"
+        },
+        "w_20_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-29"
+        },
+        "w_25_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-12"
+        },
+        "w_27_write_char": {
+          "box": 4,
+          "nextReview": "2026-12-17"
+        },
+        "w_26_write_char": {
+          "box": 2,
+          "nextReview": "2026-03-31"
+        },
+        "w_23_write_char": {
+          "box": 3,
+          "nextReview": "2026-11-26"
+        },
+        "w_24_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-05"
+        },
+        "w_28_write_char": {
+          "box": 4,
+          "nextReview": "2026-12-17"
+        },
+        "w_30_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-04"
+        },
+        "w_21_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-04"
+        },
+        "w_29_write_char": {
+          "box": 3,
+          "nextReview": "2026-12-06"
+        },
+        "w_28_write_pinyin": {
+          "box": 2,
+          "nextReview": "2026-12-04"
         },
         "w_411_write_char": {
           "box": 3,
@@ -6251,29 +6544,149 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "stars": 7,
-      "starsSpentOnJokes": 5,
-      "lastResetMonth": "2026-12",
       "cookies": 1800,
       "drinks": 111,
-      "mathTokens": 0,
+      "mathTokens": 518,
       "correctStreak": 0,
+      "lastPetUpdate": 1797338972743,
+      "activePoops": 0,
+      "petName": "Doggy",
+      "poopCounter": 4,
+      "gems": 7,
+      "stars": 7,
+      "mathCounter": 0,
+      "strokeCounter": 1,
+      "strokeTokens": 85,
       "hunger": 100,
       "happiness": 100,
-      "gems": 7,
-      "lastPetUpdate": 1797314806459,
-      "petName": "White Dog",
+      "activePeeps": 0,
+      "peepCounter": 2,
       "unlockedVideos": [
         "2026-03",
         "2026-04",
         "2026-05",
         "2026-06",
         "2026-07",
-        "2026-08",
         "2026-09",
         "2026-10",
+        "2026-08",
         "2026-11",
         "2026-12"
+      ],
+      "lastResetMonth": "2026-12",
+      "screenSessions": {
+        "25. 二上_第7課": {
+          "total": 38,
+          "remainingIds": [
+            "w_391_write_char",
+            "w_392_write_char",
+            "w_393_write_char",
+            "w_395_write_char",
+            "w_406_write_char",
+            "w_400_write_char",
+            "w_401_write_char",
+            "w_404_write_char",
+            "w_403_write_char",
+            "w_394_write_char",
+            "w_398_write_char",
+            "w_396_write_char",
+            "w_397_write_char",
+            "w_408_write_char",
+            "w_407_write_char",
+            "w_399_write_char",
+            "w_402_write_char",
+            "w_405_write_char",
+            "w_392_write_pinyin",
+            "w_396_write_pinyin",
+            "w_408_write_pinyin",
+            "w_402_write_pinyin",
+            "w_395_write_pinyin",
+            "w_401_write_pinyin",
+            "w_393_write_pinyin",
+            "w_399_write_pinyin",
+            "w_405_write_pinyin",
+            "w_407_write_pinyin",
+            "w_394_write_pinyin",
+            "w_391_write_pinyin",
+            "w_397_write_pinyin",
+            "w_400_write_pinyin",
+            "w_410_write_pinyin",
+            "w_398_write_pinyin",
+            "w_406_write_pinyin",
+            "w_404_write_pinyin",
+            "w_403_write_pinyin",
+            "w_409_write_pinyin"
+          ],
+          "stats": {
+            "correct": 0,
+            "total": 38
+          }
+        },
+        "26. 二上_第8課": {
+          "total": 38,
+          "remainingIds": [],
+          "stats": {
+            "correct": 37,
+            "total": 38
+          }
+        },
+        "27. 二上_第9課": {
+          "total": 38,
+          "remainingIds": [],
+          "stats": {
+            "correct": 38,
+            "total": 38
+          }
+        }
+      },
+      "crystalQuestPool": [
+        347,
+        332,
+        230,
+        297,
+        383,
+        177,
+        350,
+        56,
+        13,
+        192,
+        305,
+        234,
+        68,
+        238,
+        191
+      ],
+      "crystalRound": 1,
+      "crystalStreakCount": 365,
+      "idiomQuestPool": [
+        36,
+        25,
+        10,
+        20,
+        0,
+        21,
+        33,
+        32,
+        37,
+        24,
+        29,
+        8,
+        1,
+        26,
+        13,
+        7,
+        22,
+        12,
+        35,
+        27,
+        15,
+        16,
+        2,
+        30,
+        23,
+        3,
+        11,
+        19
       ],
       "unlockedJokes": [
         "joke_01",
@@ -6284,25 +6697,57 @@
         "joke_06",
         "joke_07"
       ],
-      "screenSessions": {},
-      "activePoops": 0,
-      "activePeeps": 0,
-      "miniGameUsedLogs": [
-        1797308719354,
-        1797313129961,
-        1797314689556
+      "starsSpentOnJokes": 5,
+      "typoQuestPool": [
+        45,
+        22,
+        16,
+        6,
+        58,
+        12,
+        21,
+        69,
+        11,
+        38,
+        37,
+        10,
+        28,
+        49,
+        20,
+        3,
+        1,
+        5,
+        47,
+        50,
+        71,
+        36,
+        8,
+        55,
+        33,
+        67,
+        44,
+        43,
+        62,
+        42,
+        19,
+        17,
+        13,
+        24,
+        48,
+        72,
+        39,
+        35,
+        0,
+        53,
+        65,
+        61,
+        52,
+        18,
+        68,
+        73
       ],
-      "notes": [
-        {
-          "id": 1797314689556,
-          "text": "○ Finish today's quiz ⭐ ⭐ ⭐\n✓ ○ ○ ○ 456 ⭐ ❤️ ⭐\n✓ ○ ○ ○ 476 ⭐ ⭐ ⭐",
-          "color": "bg-sky-100 border-sky-300",
-          "sticker": "⭐",
-          "date": "12/15",
-          "isFinished": false
-        }
-      ]
+      "typoRound": 1
     }
   },
-  "updatedAt": 1797314904150
+  "updatedAt": 1797338974747
 }
