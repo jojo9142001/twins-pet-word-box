@@ -744,7 +744,7 @@
                     返回主選單
                 </button>
                 <button id="btn-redeem-joke" onclick="app.promptRedeemJoke()" class="hidden card-pop bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-extrabold shadow-lg border-2 border-pink-200 transition-all">
-                    🎭 Joke Video 笑話短片 (0 ⭐)
+                    🎭 Joke Video (0 ⭐)
                 </button>
             </div>
 
@@ -2020,13 +2020,13 @@ const getCrystalBallSVG = (isActive) => `
 
         // 🎭 1⭐ 兌換極短笑話影片資料庫（不綁月份，跨月永久保存）
         const EXTRA_JOKE_VIDEOS = [
-            { id: "joke_01", title: "😂 Ep.1 The Library Whisper (圖書館點餐)", url: "https://youtu.be/JS21-KhkQ_c?si=JvNjltY18GKZltSv" },
-            { id: "joke_02", title: "🍕 Ep.2 6 or 8 Pizza Slices? (披薩切幾片)", url: "https://youtu.be/xToGYNE18wY?si=XkPLm8XQTXsZveSR" },
-            { id: "joke_03", title: "🪴 Ep.3 Garden Helper?! (神祕小幫手！)", url: "https://youtu.be/0DJcjVPzN8I?si=uXCccdsmYOUMUs-Y" },
-            { id: "joke_04", title: "🍪 Ep.4 Mind Reader Cat?! (神祕的餅乾盒！)", url: "https://youtu.be/O0qiOcLRsvE?si=aj8OVIh-Ymltq_te" },
-            { id: "joke_05", title: "📝 Ep.5 Yummy Homework?! (美味的作業？！)", url: "https://youtu.be/DZBiDNsW8hI?si=qdwLsBiTm4nqLSDV" },
-            { id: "joke_06", title: "📸 Ep.6 Say What?! (拍照喊什麼？！)", url: "https://youtu.be/2xvvNL8kUYQ?si=mpvR98gJBSCOeJ-b", releaseAt: "2026-12-12" },
-            { id: "joke_07", title: "🥤 Ep.7 Mystery Soda Pain?! (神祕的汽水痛？！)", url: "https://youtu.be/9vYlx-3AnlA?si=NCL_ALVz9123HzfY" }
+            { id: "joke_01", title: "😂 Ep.1 The Library Whisper", url: "https://youtu.be/JS21-KhkQ_c?si=JvNjltY18GKZltSv" },
+            { id: "joke_02", title: "🍕 Ep.2 6 or 8 Pizza Slices?", url: "https://youtu.be/xToGYNE18wY?si=XkPLm8XQTXsZveSR" },
+            { id: "joke_03", title: "🪴 Ep.3 Garden Helper?!", url: "https://youtu.be/0DJcjVPzN8I?si=uXCccdsmYOUMUs-Y" },
+            { id: "joke_04", title: "🍪 Ep.4 Mind Reader Cat?!", url: "https://youtu.be/O0qiOcLRsvE?si=aj8OVIh-Ymltq_te" },
+            { id: "joke_05", title: "📝 Ep.5 Yummy Homework?!", url: "https://youtu.be/DZBiDNsW8hI?si=qdwLsBiTm4nqLSDV" },
+            { id: "joke_06", title: "📸 Ep.6 Say What?!", url: "https://youtu.be/2xvvNL8kUYQ?si=mpvR98gJBSCOeJ-b", releaseAt: "2026-12-12" },
+            { id: "joke_07", title: "🥤 Ep.7 Mystery Soda Pain?!", url: "https://youtu.be/9vYlx-3AnlA?si=NCL_ALVz9123HzfY" }
         ];
 
         // ==========================================
@@ -3118,7 +3118,7 @@ const getCrystalBallSVG = (isActive) => `
 
                 if (unseen.length > 0 && availStars > 0) {
                     btn.className = "card-pop bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-xl rounded-full font-extrabold shadow-lg border-2 border-pink-200 transition-all animate-pulse";
-                    btn.innerHTML = `🎭 Joke Video / 換笑話短片 (${availStars} ⭐)`;
+                    btn.innerHTML = `🎭 Joke Video (${availStars} ⭐)`;
                 } else {
                     btn.className = "hidden";
                 }
