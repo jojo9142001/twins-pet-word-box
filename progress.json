@@ -3047,6 +3047,9 @@
         "totalPracticed": 0,
         "mastered": 0
       },
+      "stars": 7,
+      "starsSpentOnJokes": 5,
+      "lastResetMonth": "2026-12",
       "cookies": 1835,
       "drinks": 30,
       "mathTokens": 0,
@@ -3054,8 +3057,7 @@
       "hunger": 100,
       "happiness": 100,
       "gems": 5,
-      "stars": 7,
-      "lastPetUpdate": 1775001842967,
+      "lastPetUpdate": 1797308560490,
       "petName": "White Cat",
       "unlockedVideos": [
         "2026-03",
@@ -3069,9 +3071,6 @@
         "2026-11",
         "2026-12"
       ],
-      "lastResetMonth": "2026-12",
-      "screenSessions": {},
-      "starsSpentOnJokes": 5,
       "unlockedJokes": [
         "joke_01",
         "joke_02",
@@ -3080,7 +3079,8 @@
         "joke_05",
         "joke_06",
         "joke_07"
-      ]
+      ],
+      "screenSessions": {}
     },
     "Ian": {
       "wordsProgress": {
@@ -6249,15 +6249,17 @@
         "totalPracticed": 0,
         "mastered": 0
       },
+      "stars": 7,
+      "starsSpentOnJokes": 5,
+      "lastResetMonth": "2026-12",
       "cookies": 1800,
       "drinks": 111,
-      "mathTokens": 4,
+      "mathTokens": 0,
       "correctStreak": 0,
       "hunger": 100,
       "happiness": 100,
       "gems": 5,
-      "stars": 7,
-      "lastPetUpdate": 1797308171566,
+      "lastPetUpdate": 1797308573982,
       "petName": "White Dog",
       "unlockedVideos": [
         "2026-03",
@@ -6271,16 +6273,6 @@
         "2026-11",
         "2026-12"
       ],
-      "lastResetMonth": "2026-12",
-      "activePoops": 0,
-      "activePeeps": 0,
-      "mathCounter": 2,
-      "strokeCounter": 3,
-      "strokeTokens": 8,
-      "poopCounter": 0,
-      "peepCounter": 2,
-      "screenSessions": {},
-      "starsSpentOnJokes": 5,
       "unlockedJokes": [
         "joke_01",
         "joke_02",
@@ -6289,8 +6281,11 @@
         "joke_05",
         "joke_06",
         "joke_07"
-      ]
+      ],
+      "screenSessions": {},
+      "activePoops": 0,
+      "activePeeps": 0
     }
   },
-  "updatedAt": 1797308173961
+  "updatedAt": 1797308576039
 }
