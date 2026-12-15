@@ -3080,9 +3080,7 @@
         "joke_06",
         "joke_07"
       ],
-      "screenSessions": {},
-      "activePoops": 0,
-      "activePeeps": 0
+      "screenSessions": {}
     },
     "Ian": {
       "wordsProgress": {
@@ -6261,7 +6259,7 @@
       "hunger": 100,
       "happiness": 100,
       "gems": 7,
-      "lastPetUpdate": 1797308573982,
+      "lastPetUpdate": 1797309734853,
       "petName": "White Dog",
       "unlockedVideos": [
         "2026-03",
@@ -6301,5 +6299,5 @@
       ]
     }
   },
-  "updatedAt": 1797309443363
+  "updatedAt": 1797309737064
 }
