@@ -3057,7 +3057,7 @@
       "hunger": 100,
       "happiness": 100,
       "gems": 5,
-      "lastPetUpdate": 1797308560490,
+      "lastPetUpdate": 1797309441299,
       "petName": "White Cat",
       "unlockedVideos": [
         "2026-03",
@@ -3080,7 +3080,9 @@
         "joke_06",
         "joke_07"
       ],
-      "screenSessions": {}
+      "screenSessions": {},
+      "activePoops": 0,
+      "activePeeps": 0
     },
     "Ian": {
       "wordsProgress": {
@@ -6299,5 +6301,5 @@
       ]
     }
   },
-  "updatedAt": 1797308722595
+  "updatedAt": 1797309443363
 }
