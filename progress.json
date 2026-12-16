@@ -3385,6 +3385,19 @@
         1797425168673,
         1797425174505,
         1797425178439
+      ],
+      "notes": [
+        {
+          "id": 1797425383001,
+          "text": "✓ Gamy game 🐱",
+          "color": "bg-pink-100 border-pink-300",
+          "sticker": "⭐",
+          "date": "12/16",
+          "isFinished": true
+        }
+      ],
+      "miniGameUsedLogs": [
+        1797425383001
       ]
     },
     "Ian": {
@@ -6759,5 +6772,5 @@
       "typoRound": 1
     }
   },
-  "updatedAt": 1797425186546
+  "updatedAt": 1797425383771
 }
