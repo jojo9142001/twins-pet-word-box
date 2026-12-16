@@ -3390,11 +3390,11 @@
       "notes": [
         {
           "id": 1797425383001,
-          "text": "✓ Gamy game 🐱 ⭐",
+          "text": "✓ Gamy game 🐱 ⭐ ⭐\n○ Fresh Cookies ❤️",
           "color": "bg-pink-100 border-pink-300",
           "sticker": "⭐",
           "date": "12/16",
-          "isFinished": true
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
@@ -7196,5 +7196,5 @@
       ]
     }
   },
-  "updatedAt": 1797426763468
+  "updatedAt": 1797426893785
 }
