@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="app-version" content="20261215-110301">
+    <meta name="app-version" content="20261216-092614">
     <script>
         (function() {
             try {
@@ -492,6 +492,19 @@
               background-color: #ede9fe;
               transform: scale(1.1);
           }
+          @keyframes pawStampDown {
+              0% { transform: translate(30px, -60px) scale(1.5) rotate(-15deg); opacity: 0; }
+              50% { transform: translate(0, 0) scale(1) rotate(-8deg); opacity: 1; }
+              75% { transform: translate(0, 4px) scale(0.95) rotate(-8deg); opacity: 1; }
+              100% { transform: translate(20px, -30px) scale(1.1) rotate(-12deg); opacity: 0; }
+          }
+          .paw-stamp-anim { animation: pawStampDown 0.85s ease-out forwards; }
+          @keyframes finishStampPop {
+              0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+              60% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+              100% { transform: scale(1) rotate(-12deg); opacity: 0.92; }
+          }
+          .finish-stamp-pop { animation: finishStampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
           .typo-char-locked {
               opacity: 0.55;
               cursor: not-allowed !important;
@@ -776,6 +789,16 @@
                 </button>
             </div>
 
+            <div class="w-full bg-amber-50 border-4 border-amber-200 rounded-3xl p-5 md:p-6 mb-6 shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl md:text-2xl font-black text-amber-800">📌 Note Wall</h3>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-mini-game" onclick="app.openMiniGame()" class="card-pop text-xs md:text-sm bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-full shadow-sm border border-amber-300 transition">🎮 Play &amp; Note (0)</button>
+                        <button id="btn-note-wall-toggle" onclick="app.toggleNoteWallAll()" class="hidden text-xs md:text-sm bg-white hover:bg-amber-100 text-amber-700 border-2 border-amber-300 font-bold px-3 py-1 rounded-full transition">View All</button>
+                    </div>
+                </div>
+                <div id="note-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+            </div>
             <div class="w-full bg-white border-4 border-blue-100 rounded-3xl p-5 md:p-6 mb-6 shadow-md">
                 <h3 class="font-bold text-gray-700 text-2xl md:text-3xl mb-4 border-b-4 border-blue-50 pb-3">🏆 Learning Stats</h3>
                 <div class="grid grid-cols-2 gap-4 md:gap-6 mb-6">
@@ -3025,7 +3048,7 @@ const getCrystalBallSVG = (isActive) => `
             giveRewards: function() {
                 this.playCookieSound(); // 🍪 清脆明亮的獲得餅乾音效！
                 let myData = this.appData[this.currentUser];
-                myData.cookies++; 
+                myData.cookies++; this.recordRecentCookies(1); 
                 
                 myData.mathCounter = (myData.mathCounter || 0) + 1;
                 if (myData.mathCounter >= 3) {
@@ -3114,6 +3137,8 @@ const getCrystalBallSVG = (isActive) => `
                     }
                 }
                 this.updateJokeButtonUI();
+                this.renderNoteWall();
+                this.updateMiniGameUI();
             },
 
             makeVideoButton: function(videoInfo) {
@@ -3132,6 +3157,540 @@ const getCrystalBallSVG = (isActive) => `
 
             getAvailableJokeStars: function(myData) {
                 return Math.max(0, (myData.stars || 0) - 7);
+            },
+
+            recordRecentCookies: function(count) {
+                const myData = this.appData[this.currentUser];
+                if (!myData) return;
+                const now = Date.now();
+                const cutoff = now - 24 * 60 * 60 * 1000;
+                myData.recentCookieLogs = (myData.recentCookieLogs || []).filter(ts => ts > cutoff);
+                for (let i = 0; i < count; i++) myData.recentCookieLogs.push(now);
+            },
+
+            getMiniGameTickets: function(myData) {
+                const now = Date.now();
+                const cutoff = now - 24 * 60 * 60 * 1000;
+                const recent = (myData.recentCookieLogs || []).filter(ts => ts > cutoff);
+                const earned = Math.floor(recent.length / 8);
+                const used = (myData.miniGameUsedLogs || []).filter(ts => ts > cutoff).length;
+                if (used >= 1) return 0;
+                return Math.min(1, Math.max(0, earned - used));
+            },
+
+            updateMiniGameUI: function() {
+                const btn = document.getElementById('btn-mini-game');
+                if (!btn) return;
+                const myData = this.appData[this.currentUser];
+                if (!myData) return;
+                const tickets = this.getMiniGameTickets(myData);
+                btn.innerText = `🎮 Play & Note (${tickets})`;
+            },
+
+            renderNoteWall: function() {
+                const grid = document.getElementById('note-wall-grid');
+                const toggleBtn = document.getElementById('btn-note-wall-toggle');
+                if (!grid) return;
+                const myData = this.appData[this.currentUser];
+                const notes = (myData && myData.notes) ? [...myData.notes].reverse() : [];
+                if (notes.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-center text-amber-600 font-bold text-sm py-3">還沒有小紙條喔！Earn 8 fresh 🍪 (in 24h) to unlock! (1 note/day) 🐾</p>';
+                    if (toggleBtn) toggleBtn.classList.add('hidden');
+                    return;
+                }
+                const showAll = !!this.noteWallExpanded;
+                const visible = showAll ? notes : notes.slice(0, 3);
+                if (toggleBtn) {
+                    if (notes.length > 3) {
+                        toggleBtn.classList.remove('hidden');
+                        toggleBtn.innerText = showAll ? 'Less' : `View All (${notes.length})`;
+                    } else {
+                        toggleBtn.classList.add('hidden');
+                    }
+                }
+                grid.innerHTML = visible.map(n => `
+                    <div onclick="app.editNote(${n.id})" class="cursor-pointer hover:scale-[1.02] transition relative rounded-2xl border-2 p-3 shadow-sm ${n.color || 'bg-yellow-100 border-yellow-300'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xl">${n.sticker || '⭐'}</span>
+                            <button type="button" onclick="event.stopPropagation(); app.deleteNote(${n.id})" class="text-sm opacity-60 hover:opacity-100 hover:scale-110 transition" title="Delete">🗑️</button>
+                        </div>
+                        <p class="text-sm font-bold text-gray-800 break-words min-h-[2.5rem]">${(n.text || '').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p>
+                        <div class="mt-2 flex items-center justify-between">
+                            <span class="text-[11px] text-gray-500 font-bold">${n.date || ''}</span>
+                            ${n.isFinished !== false ? '<span class="border-2 border-red-600 text-red-600 font-black text-[10px] px-1.5 py-0.5 rounded -rotate-12">FINISH</span>' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            deleteNote: function(noteId) {
+                const myData = this.appData[this.currentUser];
+                if (!myData || !myData.notes) return;
+                const now = Date.now();
+                const cutoff = now - 24 * 60 * 60 * 1000;
+                myData.notes = myData.notes.filter(n => n.id !== noteId);
+                if (noteId > cutoff && myData.miniGameUsedLogs && myData.miniGameUsedLogs.length > 0) {
+                    const idx = myData.miniGameUsedLogs.findIndex(ts => ts > cutoff);
+                    if (idx !== -1) myData.miniGameUsedLogs.splice(idx, 1);
+                }
+                this.saveData();
+                this.pushToCloud();
+                this.renderNoteWall();
+                this.updateMiniGameUI();
+            },
+
+            toggleNoteWallAll: function() {
+                this.noteWallExpanded = !this.noteWallExpanded;
+                this.renderNoteWall();
+            },
+
+            openMiniGame: function() {
+                unlockAudio();
+                const myData = this.appData[this.currentUser];
+                if (!myData) return;
+                if (this.getMiniGameTickets(myData) <= 0) {
+                    const now = Date.now();
+                    const cutoff = now - 24 * 60 * 60 * 1000;
+                    const used = (myData.miniGameUsedLogs || []).filter(ts => ts > cutoff).length;
+                    if (used >= 1) {
+                        this.showModal('📌 今日已完成！', '24 小時內最多只能貼 <b>1 張</b> 便利貼喔！明天再來挑戰吧 ✨', '🐾');
+                        return;
+                    }
+                    const recentCount = (myData.recentCookieLogs || []).filter(ts => ts > cutoff).length;
+                    const need = Math.max(0, 8 - recentCount);
+                    this.showModal('🎮 差一點點！', `24 小時內賺滿 <b>8 🍪</b> 可解鎖小遊戲並貼 1 張便利貼（不扣餅乾）！<br><br>目前 24h 內已賺 ${recentCount} 🍪，再賺 <b>${need} 🍪</b> 就能玩囉！`, '🍪');
+                    return;
+                }
+                document.getElementById('mg-phase-play').classList.remove('hidden-view');
+                document.getElementById('mg-phase-note').classList.add('hidden-view');
+                document.getElementById('mg-finish-stamp').classList.add('hidden-view');
+                document.getElementById('mg-paw-stamp').classList.add('hidden-view');
+                document.getElementById('btn-finish-stamp').disabled = false;
+                this.initTodoRows();
+                this.resetStickerSlots();
+                this.editingNoteId = null;
+                this.mgScore = 0;
+                this.mgHp = 5;
+                this.mgTimeLeft = 30;
+                document.getElementById('mg-hp').innerText = '5';
+                document.getElementById('mg-score').innerText = '0';
+                document.getElementById('mg-timer').innerText = '30';
+                const playerEl = document.getElementById('mg-player');
+                const dogHeadSvg = '<svg width="56" height="64" viewBox="0 0 64 76"><path d="M46 58 Q58 52 54 44" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="56" rx="14" ry="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><ellipse cx="23" cy="68" rx="5" ry="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><ellipse cx="41" cy="68" rx="5" ry="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><ellipse cx="14" cy="28" rx="7" ry="13" fill="#9333EA"/><ellipse cx="50" cy="28" rx="7" ry="13" fill="#9333EA"/><circle cx="32" cy="26" r="17" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><circle cx="26" cy="23" r="2.8" fill="#1F2937"/><circle cx="38" cy="23" r="2.8" fill="#1F2937"/><ellipse cx="32" cy="28" rx="3.5" ry="2.5" fill="#1F2937"/><path d="M28 33 Q32 37 36 33" stroke="#EF4444" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="21" y="42" width="22" height="5" rx="2.5" fill="#EF4444"/></svg>';
+                const catHeadSvg = '<svg width="56" height="64" viewBox="0 0 64 76"><path d="M45 58 Q58 48 52 38" stroke="#FFFFFF" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="56" rx="13" ry="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><ellipse cx="24" cy="68" rx="4.5" ry="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><ellipse cx="40" cy="68" rx="4.5" ry="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><polygon points="15,22 19,6 29,16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><polygon points="49,22 45,6 35,16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><polygon points="18,19 20,10 27,16" fill="#F472B6"/><polygon points="46,19 44,10 37,16" fill="#F472B6"/><circle cx="32" cy="27" r="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><circle cx="26" cy="25" r="2.8" fill="#1F2937"/><circle cx="38" cy="25" r="2.8" fill="#1F2937"/><polygon points="30,29 34,29 32,32" fill="#F472B6"/><path d="M28 34 Q32 37 36 34" stroke="#F472B6" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="21" y="42" width="22" height="5" rx="2.5" fill="#FACC15"/></svg>';
+                const roomPetSvg = document.querySelector('#view-stats .room-container svg');
+                if (roomPetSvg) {
+                    const cloned = roomPetSvg.cloneNode(true);
+                    cloned.style.width = '64px';
+                    cloned.style.height = '64px';
+                    playerEl.innerHTML = '';
+                    playerEl.appendChild(cloned);
+                } else {
+                    playerEl.innerHTML = this.currentUser === 'Enid' ? catHeadSvg : dogHeadSvg;
+                }
+                playerEl.style.left = '50%';
+                toggleModal('mini-game-modal', true);
+                this.startMiniGameLoop();
+            },
+
+            shootGem: function(dir) {
+                const arena = document.getElementById('mg-arena');
+                if (!arena || this.mgTimeLeft <= 0) return;
+                const playerEl = document.getElementById('mg-player');
+                if (playerEl && dir !== 'up') {
+                    playerEl.style.transform = `translateX(-50%) scaleX(${dir === 'left' ? -1 : 1})`;
+                }
+                const bullet = document.createElement('div');
+                bullet.className = 'mg-bullet absolute text-2xl pointer-events-none';
+                bullet.innerText = '💎';
+                bullet.dataset.dir = dir;
+                bullet.dataset.x = dir === 'left' ? '44' : (dir === 'right' ? '56' : '50');
+                bullet.dataset.y = dir === 'up' ? '72' : '84';
+                bullet.style.left = bullet.dataset.x + '%';
+                bullet.style.top = bullet.dataset.y + '%';
+                bullet.style.transform = 'translate(-50%, -50%)';
+                arena.appendChild(bullet);
+                this.playBeep();
+            },
+
+            startMiniGameLoop: function() {
+                this.stopMiniGameLoop();
+                const arena = document.getElementById('mg-arena');
+                if (!arena) return;
+                arena.querySelectorAll('.mg-poop, .mg-bullet').forEach(el => el.remove());
+
+                arena.onclick = (e) => {
+                    const rect = arena.getBoundingClientRect();
+                    const rx = (e.clientX - rect.left) / rect.width;
+                    const ry = (e.clientY - rect.top) / rect.height;
+                    const dir = ry < 0.55 && rx > 0.3 && rx < 0.7 ? 'up' : (rx < 0.5 ? 'left' : 'right');
+                    this.shootGem(dir);
+                };
+
+                this.mgKeyHandler = (e) => {
+                    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') this.shootGem('left');
+                    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') this.shootGem('up');
+                    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') this.shootGem('right');
+                };
+                window.addEventListener('keydown', this.mgKeyHandler);
+
+                this.mgTimerInt = setInterval(() => {
+                    this.mgTimeLeft--;
+                    const tEl = document.getElementById('mg-timer');
+                    if (tEl) tEl.innerText = this.mgTimeLeft;
+                    if (this.mgTimeLeft <= 0) {
+                        this.stopMiniGameLoop();
+                        document.getElementById('mg-phase-play').classList.add('hidden-view');
+                        document.getElementById('mg-phase-note').classList.remove('hidden-view');
+                    }
+                }, 1000);
+
+                const spawnPoop = () => {
+                    const poop = document.createElement('div');
+                    const dirs = ['left', 'up', 'right'];
+                    const side = dirs[Math.floor(Math.random() * dirs.length)];
+                    poop.className = 'mg-poop absolute text-4xl pointer-events-none';
+                    poop.innerText = '💩';
+                    poop.dataset.side = side;
+                    poop.dataset.x = side === 'left' ? '2' : (side === 'right' ? '98' : '50');
+                    poop.dataset.y = side === 'up' ? '4' : '84';
+                    poop.style.left = poop.dataset.x + '%';
+                    poop.style.top = poop.dataset.y + '%';
+                    poop.style.transform = 'translate(-50%, -50%)';
+                    arena.appendChild(poop);
+                };
+
+                this.mgSpawnTick = 0;
+                this.mgSpawnInt = setInterval(() => {
+                    this.mgSpawnTick++;
+                    const t = this.mgTimeLeft;
+                    // Stage 1 (30-21s): every 1000ms; Stage 2 (20-4s): every 750ms; Stage 3 (3-1s): every 450ms
+                    if (t <= 3) {
+                        if (this.mgSpawnTick % 2 === 0) spawnPoop();
+                    } else if (t <= 20) {
+                        if (this.mgSpawnTick % 2 === 0) spawnPoop();
+                    } else {
+                        if (this.mgSpawnTick % 3 === 0) spawnPoop();
+                    }
+                }, 400);
+
+                this.mgTickInt = setInterval(() => {
+                    const bullets = Array.from(arena.querySelectorAll('.mg-bullet'));
+                    const poops = Array.from(arena.querySelectorAll('.mg-poop'));
+                    const t = this.mgTimeLeft;
+                    const speedMult = t <= 3 ? 1.5 : (t <= 20 ? 1.2 : 0.9);
+
+                    bullets.forEach(b => {
+                        let x = parseFloat(b.dataset.x);
+                        let y = parseFloat(b.dataset.y);
+                        if (b.dataset.dir === 'left') x -= 3.2;
+                        else if (b.dataset.dir === 'right') x += 3.2;
+                        else y -= 3.5;
+                        b.dataset.x = x; b.dataset.y = y;
+                        b.style.left = x + '%'; b.style.top = y + '%';
+                        if (x < 0 || x > 100 || y < 0) b.remove();
+                    });
+
+                    poops.forEach(p => {
+                        let x = parseFloat(p.dataset.x);
+                        let y = parseFloat(p.dataset.y);
+                        if (p.dataset.side === 'left') x += 0.75 * speedMult;
+                        else if (p.dataset.side === 'right') x -= 0.75 * speedMult;
+                        else y += 0.9 * speedMult;
+                        p.dataset.x = x; p.dataset.y = y;
+                        p.style.left = x + '%'; p.style.top = y + '%';
+
+                        for (const b of bullets) {
+                            if (!b.isConnected) continue;
+                            const bx = parseFloat(b.dataset.x);
+                            const by = parseFloat(b.dataset.y);
+                            if (Math.abs(bx - x) < 7 && Math.abs(by - y) < 10) {
+                                b.remove();
+                                p.remove();
+                                this.mgScore++;
+                                document.getElementById('mg-score').innerText = this.mgScore;
+                                this.playCookieSound();
+                                return;
+                            }
+                        }
+
+                        if (Math.abs(x - 50) < 7 && Math.abs(y - 84) < 10) {
+                            p.remove();
+                            this.mgHp = Math.max(0, (this.mgHp || 5) - 1);
+                            const hpEl = document.getElementById('mg-hp');
+                            if (hpEl) hpEl.innerText = this.mgHp;
+                            arena.classList.add('bg-red-100');
+                            setTimeout(() => arena.classList.remove('bg-red-100'), 200);
+                            if (this.mgHp <= 0) {
+                                this.mgScore = 0;
+                                this.mgHp = 5;
+                                this.mgTimeLeft = 30;
+                                document.getElementById('mg-score').innerText = '0';
+                                if (hpEl) hpEl.innerText = '5';
+                                document.getElementById('mg-timer').innerText = '30';
+                                arena.querySelectorAll('.mg-poop, .mg-bullet').forEach(el => el.remove());
+                            }
+                        }
+                    });
+                }, 40);
+            },
+
+            stopMiniGameLoop: function() {
+                if (this.mgTimerInt) { clearInterval(this.mgTimerInt); this.mgTimerInt = null; }
+                if (this.mgSpawnInt) { clearInterval(this.mgSpawnInt); this.mgSpawnInt = null; }
+                if (this.mgTickInt) { clearInterval(this.mgTickInt); this.mgTickInt = null; }
+                if (this.mgKeyHandler) { window.removeEventListener('keydown', this.mgKeyHandler); this.mgKeyHandler = null; }
+            },
+
+            closeMiniGame: function() {
+                this.stopMiniGameLoop();
+                toggleModal('mini-game-modal', false);
+            },
+
+            setNoteColor: function(cls) {
+                this.mgNoteColor = cls;
+                const card = document.getElementById('mg-note-card');
+                if (card) card.className = `relative rounded-2xl border-4 p-4 mb-3 shadow-inner min-h-[140px] ${cls}`;
+            },
+
+            selectStickerSlot: function(idx) {
+                this.activeStickerSlot = idx;
+                document.querySelectorAll('#mg-sticker-slots .mg-slot').forEach((el, i) => {
+                    el.classList.toggle('ring-2', i === idx);
+                    el.classList.toggle('ring-amber-500', i === idx);
+                });
+            },
+
+            resetStickerSlots: function(savedStr) {
+                this.mgNoteStickers = savedStr ? savedStr.split(' ').slice(0, 3) : ['', '', ''];
+                while (this.mgNoteStickers.length < 3) this.mgNoteStickers.push('');
+                this.mgNoteSticker = this.mgNoteStickers.filter(Boolean).join(' ') || '⭐';
+                document.querySelectorAll('#mg-sticker-slots .mg-slot').forEach((el, i) => {
+                    el.innerText = this.mgNoteStickers[i] || '+';
+                });
+                this.selectStickerSlot(0);
+            },
+
+            setNoteSticker: function(st) {
+                this.pendingTapSticker = st;
+            },
+
+            playStampSound: function() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(190, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.14);
+                    gain.gain.setValueAtTime(0.45, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.16);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.17);
+                } catch (e) {}
+            },
+
+            initTodoRows: function(presetItems) {
+                const list = document.getElementById('mg-todo-list');
+                if (!list) return;
+                list.innerHTML = '';
+                const defaults = presetItems || [
+                    { text: "Finish today's quiz", done: false, sticker: '⭐' },
+                    { text: '', done: false, sticker: '⭐' },
+                    { text: '', done: false, sticker: '⭐' }
+                ];
+                for (let i = 0; i < 3; i++) {
+                    const it = defaults[i] || { text: '', done: false, sticker: '⭐' };
+                    this.addTodoRow(it.text, it.done, it.sticker);
+                }
+            },
+
+            editNote: function(noteId) {
+                const myData = this.appData[this.currentUser];
+                if (!myData || !myData.notes) return;
+                const note = myData.notes.find(n => n.id === noteId);
+                if (!note) return;
+                this.editingNoteId = noteId;
+                this.mgNoteColor = note.color || 'bg-yellow-100 border-yellow-300';
+                this.mgNoteSticker = note.sticker || '⭐';
+                document.getElementById('mg-phase-play').classList.add('hidden-view');
+                document.getElementById('mg-phase-note').classList.remove('hidden-view');
+                document.getElementById('mg-finish-stamp').classList.add('hidden-view');
+                document.getElementById('mg-paw-stamp').classList.add('hidden-view');
+                document.getElementById('btn-finish-stamp').disabled = false;
+                this.setNoteColor(this.mgNoteColor);
+                this.resetStickerSlots(note.sticker);
+
+                const lines = (note.text || '').split('\n').map(l => {
+                    const clean = l.replace(/^✓\s*/, '').trim();
+                    return { text: clean, done: true, sticker: '⭐' };
+                });
+                this.initTodoRows(lines);
+                toggleModal('mini-game-modal', true);
+            },
+
+            addTodoRow: function(defaultText = '', defaultDone = false, defaultSticker = '') {
+                const list = document.getElementById('mg-todo-list');
+                if (!list || list.children.length >= 3) return;
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+
+                const checkBtn = document.createElement('button');
+                checkBtn.type = 'button';
+                checkBtn.className = 'w-6 h-6 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center text-xs font-black shrink-0';
+
+                const stickerSlot = document.createElement('div');
+                stickerSlot.className = 'todo-sticker-slot w-8 h-8 rounded-lg flex items-center justify-center text-xl shrink-0 cursor-pointer transition';
+                const applySticker = (st) => {
+                    stickerSlot.dataset.sticker = st || '';
+                    if (st) {
+                        stickerSlot.innerText = st;
+                        stickerSlot.classList.remove('border-2', 'border-dashed', 'border-amber-400', 'bg-white', 'bg-opacity-50');
+                    } else {
+                        stickerSlot.innerText = '';
+                        stickerSlot.classList.add('border-2', 'border-dashed', 'border-amber-400', 'bg-white', 'bg-opacity-50');
+                    }
+                };
+                applySticker(defaultSticker);
+
+                stickerSlot.ondragover = (e) => { e.preventDefault(); stickerSlot.classList.add('scale-110'); };
+                stickerSlot.ondragleave = () => { stickerSlot.classList.remove('scale-110'); };
+                stickerSlot.ondrop = (e) => {
+                    e.preventDefault();
+                    stickerSlot.classList.remove('scale-110');
+                    const st = e.dataTransfer.getData('text/plain') || this.draggedSticker || '⭐';
+                    applySticker(st);
+                    this.playBeep();
+                };
+                stickerSlot.onclick = () => {
+                    if (this.pendingTapSticker) {
+                        applySticker(this.pendingTapSticker);
+                        this.pendingTapSticker = null;
+                        this.playBeep();
+                    }
+                };
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.maxLength = 35;
+                input.value = defaultText;
+                input.placeholder = 'To-do item...';
+                input.className = 'w-full bg-transparent border-b border-amber-300 outline-none font-bold text-gray-800 text-sm md:text-base py-0.5';
+
+                if (defaultDone) {
+                    checkBtn.dataset.done = '1';
+                    checkBtn.innerText = '✓';
+                    checkBtn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                    input.classList.add('line-through', 'opacity-50');
+                }
+
+                checkBtn.onclick = () => {
+                    const done = checkBtn.dataset.done === '1';
+                    checkBtn.dataset.done = done ? '0' : '1';
+                    checkBtn.innerText = done ? '' : '✓';
+                    checkBtn.classList.toggle('bg-emerald-500', !done);
+                    checkBtn.classList.toggle('text-white', !done);
+                    checkBtn.classList.toggle('border-emerald-500', !done);
+                    input.classList.toggle('line-through', !done);
+                    input.classList.toggle('opacity-50', !done);
+                    this.playBeep();
+                    this.checkAllTodoStamped();
+                };
+
+                row.appendChild(checkBtn);
+                row.appendChild(stickerSlot);
+                row.appendChild(input);
+                list.appendChild(row);
+            },
+
+            checkAllTodoStamped: function() {
+                const rows = Array.from(document.querySelectorAll('#mg-todo-list > div'));
+                const items = rows.map(r => ({
+                    text: (r.querySelector('input').value || '').trim(),
+                    done: r.querySelector('button').dataset.done === '1'
+                })).filter(it => it.text.length > 0);
+
+                if (items.length > 0 && items.every(it => it.done)) {
+                    const paw = document.getElementById('mg-paw-stamp');
+                    const stamp = document.getElementById('mg-finish-stamp');
+                    if (paw) {
+                        paw.classList.remove('hidden-view', 'paw-stamp-anim');
+                        void paw.offsetWidth;
+                        paw.classList.add('paw-stamp-anim');
+                    }
+                    setTimeout(() => {
+                        this.playStampSound();
+                        if (stamp) {
+                            stamp.classList.remove('hidden-view', 'finish-stamp-pop');
+                            void stamp.offsetWidth;
+                            stamp.classList.add('finish-stamp-pop');
+                        }
+                        this.fireConfetti(true);
+                    }, 380);
+                } else {
+                    const paw = document.getElementById('mg-paw-stamp');
+                    const stamp = document.getElementById('mg-finish-stamp');
+                    if (paw) paw.classList.add('hidden-view');
+                    if (stamp) stamp.classList.add('hidden-view');
+                }
+            },
+
+            stampFinishNote: function() {
+                const rows = Array.from(document.querySelectorAll('#mg-todo-list > div'));
+                const items = rows.map(r => ({
+                    text: (r.querySelector('input').value || '').trim(),
+                    done: r.querySelector('button').dataset.done === '1',
+                    sticker: r.querySelector('.todo-sticker-slot')?.dataset.sticker || ''
+                })).filter(it => it.text.length > 0);
+
+                if (items.length === 0) {
+                    this.showModal('📝 請寫一項代辦！', '至少寫 1 件小代辦事項並點圓圈畫線劃掉喔！', '📝');
+                    return;
+                }
+
+
+                const btn = document.getElementById('btn-finish-stamp');
+                if (btn) btn.disabled = true;
+
+                const isAllDone = items.every(it => it.done);
+                const summaryText = items.map(it => `${it.done ? "✓" : "○"} ${it.text} ${it.sticker}`).join('\n');
+                const myData = this.appData[this.currentUser];
+                if (myData) {
+                    const now = Date.now();
+                    const cutoff = now - 24 * 60 * 60 * 1000;
+                    if (!myData.notes) myData.notes = [];
+                    const d = new Date();
+                    if (this.editingNoteId) {
+                        const existing = myData.notes.find(n => n.id === this.editingNoteId);
+                        if (existing) {
+                            existing.text = summaryText;
+                            existing.color = this.mgNoteColor || existing.color;
+                            existing.sticker = this.mgNoteSticker || existing.sticker;
+                            existing.isFinished = isAllDone;
+                        }
+                        this.editingNoteId = null;
+                    } else {
+                        myData.miniGameUsedLogs = (myData.miniGameUsedLogs || []).filter(ts => ts > cutoff);
+                        myData.miniGameUsedLogs.push(now);
+                        myData.notes.push({
+                            id: now,
+                            text: summaryText,
+                            color: this.mgNoteColor || 'bg-yellow-100 border-yellow-300',
+                            sticker: this.mgNoteSticker || '⭐',
+                            date: `${d.getMonth() + 1}/${d.getDate()}`,
+                            isFinished: isAllDone
+                        });
+                    }
+                    if (myData.notes.length > 30) myData.notes = myData.notes.slice(-30);
+                    this.saveData();
+                    this.pushToCloud();
+                }
+
+                this.closeMiniGame();
+                this.renderNoteWall();
+                this.updateMiniGameUI();
             },
 
             updateJokeButtonUI: function() {
@@ -4058,7 +4617,7 @@ const getCrystalBallSVG = (isActive) => `
                 }
 
                 const cookiesEarned = 2;
-                myData.cookies = (myData.cookies || 0) + cookiesEarned;
+                myData.cookies = (myData.cookies || 0) + cookiesEarned; this.recordRecentCookies(cookiesEarned);
                 this.saveData();
 
                 this.fireConfetti(true);
@@ -4535,5 +5094,75 @@ const getCrystalBallSVG = (isActive) => `
             app.syncWithCloud();  // ☁️ 開啟時自動與雲端確認並同步最新進度！
         };
     </script>
+    <!-- Mini Game & Note Stamp Modal -->
+    <div id="mini-game-modal" class="hidden-view fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-3xl p-5 md:p-7 max-w-lg w-full shadow-2xl border-4 border-indigo-300 relative overflow-hidden">
+            <button onclick="app.closeMiniGame()" class="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-2xl font-black">✕</button>
+
+            <!-- Phase 1: 30s Gem Shooter vs Rolling Poops -->
+            <div id="mg-phase-play">
+                <div class="flex items-center justify-between mb-2 pr-6">
+                    <h3 class="text-xl md:text-2xl font-black text-indigo-700">💎 Gem Shooter!</h3>
+                    <div class="flex gap-3 text-sm md:text-base font-black">
+                        <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full">⏳ <span id="mg-timer">30</span>s</span>
+                        <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full">❤️ <span id="mg-hp">5</span></span>
+                        <span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-full">💥 <span id="mg-score">0</span></span>
+                    </div>
+                </div>
+                <p class="text-xs md:text-sm text-gray-500 font-bold mb-2">點擊左、上、右發射 💎 守護寵物，撐過 30 秒即可寫便利貼！</p>
+                <div id="mg-arena" class="relative w-full h-64 bg-gradient-to-b from-sky-100 to-emerald-100 rounded-2xl border-4 border-indigo-200 overflow-hidden touch-none select-none">
+                    <div class="absolute bottom-0 left-0 right-0 h-6 bg-amber-200 border-t-2 border-amber-300"></div>
+                    <div id="mg-player" class="absolute bottom-5 text-5xl transition-transform duration-75" style="left: 50%; transform: translateX(-50%);">🐶</div>
+                </div>
+                <div class="flex justify-center gap-2 mt-3">
+                    <button onclick="app.shootGem('left')" class="card-pop touch-manipulation flex-1 bg-sky-500 hover:bg-sky-600 text-white font-black py-3 rounded-2xl text-sm md:text-base shadow border-2 border-sky-300">⬅️ 往左射</button>
+                    <button onclick="app.shootGem('up')" class="card-pop touch-manipulation flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 rounded-2xl text-sm md:text-base shadow border-2 border-emerald-300">⬆️ 往上射</button>
+                    <button onclick="app.shootGem('right')" class="card-pop touch-manipulation flex-1 bg-indigo-500 hover:bg-indigo-600 text-white font-black py-3 rounded-2xl text-sm md:text-base shadow border-2 border-indigo-300">往右射 ➡️</button>
+                </div>
+            </div>
+
+            <!-- Phase 2: Write Note + Pick Sticker + Paw Stamp FINISH -->
+            <div id="mg-phase-note" class="hidden-view">
+                <h3 class="text-xl md:text-2xl font-black text-amber-700 mb-1">📝 Leave a Note &amp; Stamp!</h3>
+                <p class="text-xs md:text-sm text-gray-500 font-bold mb-3">寫下小代辦事項，做完就點圓圈畫線劃掉，全劃完就能蓋 FINISH 大印章！</p>
+
+                <div class="flex gap-2 mb-3">
+                    <button onclick="app.setNoteColor('bg-yellow-100 border-yellow-300')" class="w-8 h-8 rounded-full bg-yellow-200 border-2 border-yellow-400"></button>
+                    <button onclick="app.setNoteColor('bg-pink-100 border-pink-300')" class="w-8 h-8 rounded-full bg-pink-200 border-2 border-pink-400"></button>
+                    <button onclick="app.setNoteColor('bg-sky-100 border-sky-300')" class="w-8 h-8 rounded-full bg-sky-200 border-2 border-sky-400"></button>
+                </div>
+
+                <div id="mg-note-card" class="relative rounded-2xl border-4 p-4 mb-3 bg-yellow-100 border-yellow-300 shadow-inner min-h-[140px]">
+                    <div id="mg-todo-list" class="space-y-2 pr-10"></div>
+
+                    <div id="mg-finish-stamp" class="hidden-view absolute bottom-2 right-3 border-4 border-red-600 text-red-600 font-black text-xl px-3 py-0.5 rounded-xl tracking-wider opacity-90 pointer-events-none">FINISH</div>
+                    <div id="mg-paw-stamp" class="hidden-view absolute bottom-4 right-4 pointer-events-none">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <ellipse cx="32" cy="40" rx="14" ry="12" fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+                            <circle cx="17" cy="24" r="6" fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+                            <circle cx="27" cy="17" r="6" fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+                            <circle cx="38" cy="17" r="6" fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+                            <circle cx="47" cy="24" r="6" fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+                            <rect x="22" y="46" width="20" height="10" rx="3" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-gray-500">Sticker:</span>
+                    <div class="flex gap-2">
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '⭐'); app.draggedSticker='⭐';" onclick="app.setNoteSticker('⭐')" class="cursor-grab text-2xl hover:scale-125 transition">⭐</button>
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '❤️'); app.draggedSticker='❤️';" onclick="app.setNoteSticker('❤️')" class="cursor-grab text-2xl hover:scale-125 transition">❤️</button>
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '🏆'); app.draggedSticker='🏆';" onclick="app.setNoteSticker('🏆')" class="cursor-grab text-2xl hover:scale-125 transition">🏆</button>
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '🌈'); app.draggedSticker='🌈';" onclick="app.setNoteSticker('🌈')" class="cursor-grab text-2xl hover:scale-125 transition">🌈</button>
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '🐶'); app.draggedSticker='🐶';" onclick="app.setNoteSticker('🐶')" class="cursor-grab text-2xl hover:scale-125 transition">🐶</button>
+                        <button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '🐱'); app.draggedSticker='🐱';" onclick="app.setNoteSticker('🐱')" class="cursor-grab text-2xl hover:scale-125 transition">🐱</button>
+                    </div>
+                </div>
+
+                <button id="btn-finish-stamp" onclick="app.stampFinishNote()" class="card-pop w-full bg-gradient-to-r from-red-500 to-rose-500 text-white font-black text-lg py-3 rounded-2xl shadow-lg border-2 border-red-200">📌 貼上便利貼</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
