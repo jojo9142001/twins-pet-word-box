@@ -6491,8 +6491,8 @@
           "nextReview": "2026-12-17"
         },
         "w_453_write_pinyin": {
-          "box": 2,
-          "nextReview": "2026-12-17"
+          "box": 3,
+          "nextReview": "2026-12-23"
         },
         "w_454_write_pinyin": {
           "box": 2,
@@ -6567,7 +6567,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1811,
+      "cookies": 1812,
       "drinks": 111,
       "mathTokens": 521,
       "correctStreak": 0,
@@ -6577,9 +6577,9 @@
       "poopCounter": 0,
       "gems": 9,
       "stars": 7,
-      "mathCounter": 1,
-      "strokeCounter": 3,
-      "strokeTokens": 86,
+      "mathCounter": 2,
+      "strokeCounter": 0,
+      "strokeTokens": 87,
       "hunger": 100,
       "happiness": 100,
       "activePeeps": 0,
@@ -6776,9 +6776,10 @@
         1797425505675,
         1797425579571,
         1797425586608,
-        1797425679721
+        1797425679721,
+        1797425685506
       ]
     }
   },
-  "updatedAt": 1797425681982
+  "updatedAt": 1797425688893
 }
