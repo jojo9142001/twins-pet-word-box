@@ -6778,8 +6778,21 @@
         1797425586608,
         1797425679721,
         1797425685506
+      ],
+      "notes": [
+        {
+          "id": 1797425928558,
+          "text": "○ Get two points 🏆\n○ Win a game 🏆\n○ Play with mommy 🏆",
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/16",
+          "isFinished": false
+        }
+      ],
+      "miniGameUsedLogs": [
+        1797425928558
       ]
     }
   },
-  "updatedAt": 1797425691797
+  "updatedAt": 1797425929645
 }
