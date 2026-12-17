@@ -3394,10 +3394,25 @@
           "sticker": "⭐",
           "date": "12/16",
           "isFinished": true
+        },
+        {
+          "id": 1797513839529,
+          "text": "✓ The first time winner 🏆",
+          "items": [
+            {
+              "text": "The first time winner",
+              "done": true,
+              "sticker": "🏆"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/17",
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
-        1797425383001
+        1797513839529
       ]
     },
     "Ian": {
@@ -7237,5 +7252,5 @@
       ]
     }
   },
-  "updatedAt": 1797513704066
+  "updatedAt": 1797513840268
 }
