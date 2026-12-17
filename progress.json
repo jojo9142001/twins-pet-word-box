@@ -7184,11 +7184,28 @@
       "notes": [
         {
           "id": 1797425928558,
-          "text": "○ ○ Get two points 🏆 ⭐\n○ ○ Win a game 🏆 ⭐\n○ ○ Play with mommy 🏆 ⭐",
+          "text": "○ Get two points 🏆\n○ Win a game 🏆 ⭐\n○ Play with mommy 🏆 ⭐",
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/16",
-          "isFinished": false
+          "isFinished": false,
+          "items": [
+            {
+              "text": "Get two points",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "Win a game 🏆",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "Play with mommy 🏆",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ]
         }
       ],
       "miniGameUsedLogs": [
@@ -7196,5 +7213,5 @@
       ]
     }
   },
-  "updatedAt": 1797512617509
+  "updatedAt": 1797512690001
 }
