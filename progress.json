@@ -7206,12 +7206,37 @@
               "sticker": "🏆"
             }
           ]
+        },
+        {
+          "id": 1797513381415,
+          "text": "○ I have a letter from Santa 🌈\n○ I made 100 threes in 2 days 🏆\n○ Doggy and browny is my friend 🐶",
+          "items": [
+            {
+              "text": "I have a letter from Santa",
+              "done": false,
+              "sticker": "🌈"
+            },
+            {
+              "text": "I made 100 threes in 2 days",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "Doggy and browny is my friend",
+              "done": false,
+              "sticker": "🐶"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/17",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1797425928558
+        1797513381415
       ]
     }
   },
-  "updatedAt": 1797512929816
+  "updatedAt": 1797513382229
 }
