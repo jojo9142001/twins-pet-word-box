@@ -7259,12 +7259,37 @@
           "sticker": "⭐",
           "date": "12/17",
           "isFinished": false
+        },
+        {
+          "id": 1797600117219,
+          "text": "○ Finish tug4fyut4hfyryyyyyyyyyyyyyyy ⭐\n○ Hyyyyyyuyyuuuuuyyyyyyuyyyyyyyyyuuuu ⭐\n○ Hxsh7iffgeufwguerfiretgfr3uhfuhhyyy ⭐",
+          "items": [
+            {
+              "text": "Finish tug4fyut4hfyryyyyyyyyyyyyyyy",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "Hyyyyyyuyyuuuuuyyyyyyuyyyyyyyyyuuuu",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "Hxsh7iffgeufwguerfiretgfr3uhfuhhyyy",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-yellow-100 border-yellow-300",
+          "sticker": "⭐",
+          "date": "12/18",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1797513381415
+        1797600117219
       ]
     }
   },
-  "updatedAt": 1797599706764
+  "updatedAt": 1797600117963
 }
