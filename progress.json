@@ -3417,10 +3417,25 @@
           "sticker": "⭐",
           "date": "12/17",
           "isFinished": true
+        },
+        {
+          "id": 1797600867137,
+          "text": "✓ Finish today's quiz 🏆",
+          "items": [
+            {
+              "text": "Finish today's quiz",
+              "done": true,
+              "sticker": "🏆"
+            }
+          ],
+          "color": "bg-yellow-100 border-yellow-300",
+          "sticker": "⭐",
+          "date": "12/18",
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
-        1797513839529
+        1797600867137
       ]
     },
     "Ian": {
@@ -7291,5 +7306,5 @@
       ]
     }
   },
-  "updatedAt": 1797600799786
+  "updatedAt": 1797600868053
 }
