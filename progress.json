@@ -7262,15 +7262,25 @@
         },
         {
           "id": 1797600117219,
-          "text": "○ Stephen Curry is my favorite NBA pl ⭐",
+          "text": "○ Play with my dad 🏆\n○ Shoot two three pointers 🏆\n○ Play like Stephen Curry 🏆",
           "items": [
             {
-              "text": "Stephen Curry is my favorite NBA pl",
+              "text": "Play with my dad",
               "done": false,
-              "sticker": "⭐"
+              "sticker": "🏆"
+            },
+            {
+              "text": "Shoot two three pointers",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "Play like Stephen Curry",
+              "done": false,
+              "sticker": "🏆"
             }
           ],
-          "color": "bg-yellow-100 border-yellow-300",
+          "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/18",
           "isFinished": false
@@ -7281,5 +7291,5 @@
       ]
     }
   },
-  "updatedAt": 1797600316378
+  "updatedAt": 1797600773604
 }
