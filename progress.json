@@ -7278,7 +7278,7 @@
         },
         {
           "id": 1797513381415,
-          "text": "○ I had a letter from Santa 🌈 🌈\n○ I made 100 threes in 2 days🏆 🏆\n○ Doggy and browny, they are friends 🐶",
+          "text": "○ I had a letter from Santa 🌈 🌈\n○ I made 100 threes in 2 days🏆 🏆\n○ IDoggy and browny, they are friends 🐶",
           "items": [
             {
               "text": "I had a letter from Santa 🌈",
@@ -7291,7 +7291,7 @@
               "sticker": "🏆"
             },
             {
-              "text": "Doggy and browny, they are friends",
+              "text": "IDoggy and browny, they are friends",
               "done": false,
               "sticker": "🐶"
             }
@@ -7332,5 +7332,5 @@
       ]
     }
   },
-  "updatedAt": 1797664342422
+  "updatedAt": 1797664519262
 }
