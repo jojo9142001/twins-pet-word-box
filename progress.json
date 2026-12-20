@@ -3459,18 +3459,18 @@
         },
         {
           "id": 1797731235715,
-          "text": "○ The first one winner 🌈 ⭐",
+          "text": "✓ The first one winner 🌈 ⭐",
           "items": [
             {
               "text": "The first one winner 🌈",
-              "done": false,
+              "done": true,
               "sticker": "⭐"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/20",
-          "isFinished": false
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
@@ -7359,5 +7359,5 @@
       ]
     }
   },
-  "updatedAt": 1797731372315
+  "updatedAt": 1797731386635
 }
