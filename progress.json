@@ -6536,8 +6536,8 @@
           "nextReview": "2027-01-03"
         },
         "w_463_write_char": {
-          "box": 2,
-          "nextReview": "2026-12-16"
+          "box": 3,
+          "nextReview": "2026-12-27"
         },
         "w_464_write_char": {
           "box": 3,
@@ -6644,18 +6644,18 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1952,
+      "cookies": 1953,
       "drinks": 111,
       "mathTokens": 538,
       "correctStreak": 0,
-      "lastPetUpdate": 1797731422076,
+      "lastPetUpdate": 1797731769706,
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 0,
       "gems": 11,
       "stars": 7,
-      "mathCounter": 0,
-      "strokeCounter": 0,
+      "mathCounter": 1,
+      "strokeCounter": 1,
       "strokeTokens": 60,
       "hunger": 100,
       "happiness": 100,
@@ -7283,7 +7283,8 @@
         1797731697323,
         1797731741911,
         1797731750509,
-        1797731756059
+        1797731756059,
+        1797731767815
       ],
       "notes": [
         {
@@ -7367,5 +7368,5 @@
       ]
     }
   },
-  "updatedAt": 1797731758098
+  "updatedAt": 1797731769918
 }
