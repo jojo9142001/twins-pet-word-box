@@ -7361,12 +7361,27 @@
           "sticker": "⭐",
           "date": "12/18",
           "isFinished": false
+        },
+        {
+          "id": 1797731825323,
+          "text": "○ Gyv ⭐",
+          "items": [
+            {
+              "text": "Gyv",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/20",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1797600117219
+        1797731825323
       ]
     }
   },
-  "updatedAt": 1797731771707
+  "updatedAt": 1797731826085
 }
