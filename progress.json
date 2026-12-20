@@ -3459,15 +3459,15 @@
         },
         {
           "id": 1797731235715,
-          "text": "○ Finish today's quiz ⭐",
+          "text": "○ The first one winner 🌈 ⭐",
           "items": [
             {
-              "text": "Finish today's quiz",
+              "text": "The first one winner 🌈",
               "done": false,
               "sticker": "⭐"
             }
           ],
-          "color": "bg-yellow-100 border-yellow-300",
+          "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/20",
           "isFinished": false
@@ -7359,5 +7359,5 @@
       ]
     }
   },
-  "updatedAt": 1797731239779
+  "updatedAt": 1797731369346
 }
