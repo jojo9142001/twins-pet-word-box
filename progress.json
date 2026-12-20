@@ -2667,8 +2667,8 @@
           "nextReview": "2026-12-09"
         },
         "w_413_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-30"
+          "box": 4,
+          "nextReview": "2027-01-03"
         },
         "w_414_write_pinyin": {
           "box": 3,
@@ -3047,14 +3047,14 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1892,
+      "cookies": 1893,
       "drinks": 31,
       "mathTokens": 703,
       "correctStreak": 0,
       "lastPetUpdate": 1797663838790,
       "activePoops": 0,
-      "mathCounter": 1,
-      "strokeCounter": 0,
+      "mathCounter": 2,
+      "strokeCounter": 1,
       "strokeTokens": 87,
       "poopCounter": 0,
       "gems": 5,
@@ -3400,7 +3400,8 @@
         1797731070543,
         1797731080336,
         1797731088300,
-        1797731094717
+        1797731094717,
+        1797731098575
       ],
       "notes": [
         {
@@ -7328,5 +7329,5 @@
       ]
     }
   },
-  "updatedAt": 1797731096986
+  "updatedAt": 1797731100659
 }
