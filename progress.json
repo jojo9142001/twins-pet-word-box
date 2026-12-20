@@ -6520,8 +6520,8 @@
           "nextReview": "2026-12-25"
         },
         "w_459_write_char": {
-          "box": 2,
-          "nextReview": "2026-12-15"
+          "box": 1,
+          "nextReview": "2026-12-20"
         },
         "w_460_write_char": {
           "box": 2,
@@ -7363,5 +7363,5 @@
       ]
     }
   },
-  "updatedAt": 1797731627520
+  "updatedAt": 1797731680980
 }
