@@ -7364,12 +7364,22 @@
         },
         {
           "id": 1797731825323,
-          "text": "○ Gyv ⭐",
+          "text": "○ See the show ⭐\n✓ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
-              "text": "Gyv",
+              "text": "See the show",
               "done": false,
               "sticker": "⭐"
+            },
+            {
+              "text": "⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐",
+              "done": true,
+              "sticker": "⭐"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": true,
+              "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
@@ -7383,5 +7393,5 @@
       ]
     }
   },
-  "updatedAt": 1797731834514
+  "updatedAt": 1797732026786
 }
