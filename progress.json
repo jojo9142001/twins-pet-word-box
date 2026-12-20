@@ -7339,28 +7339,28 @@
         },
         {
           "id": 1797600117219,
-          "text": "○ Play with my dad 🏆\n○ Shoot two three pointers 🏆\n○ Play like Stephen Curry 🏆",
+          "text": "✓ Play with my dad 🏆\n✓ Shoot two three pointers 🏆\n✓ Play like Stephen Curry 🏆",
           "items": [
             {
               "text": "Play with my dad",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             },
             {
               "text": "Shoot two three pointers",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             },
             {
               "text": "Play like Stephen Curry",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/18",
-          "isFinished": false
+          "isFinished": true
         },
         {
           "id": 1797731825323,
@@ -7393,5 +7393,5 @@
       ]
     }
   },
-  "updatedAt": 1797732040932
+  "updatedAt": 1797732055963
 }
