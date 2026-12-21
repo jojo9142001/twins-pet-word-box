@@ -3435,10 +3435,25 @@
           "sticker": "⭐",
           "date": "12/20",
           "isFinished": true
+        },
+        {
+          "id": 1797859304622,
+          "text": "○ The first ⭐",
+          "items": [
+            {
+              "text": "The first",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-pink-100 border-pink-300",
+          "sticker": "⭐",
+          "date": "12/21",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1797731235715
+        1797859304622
       ]
     },
     "Ian": {
@@ -7320,5 +7335,5 @@
       ]
     }
   },
-  "updatedAt": 1797859256904
+  "updatedAt": 1797859305352
 }
