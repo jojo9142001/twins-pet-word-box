@@ -7300,18 +7300,18 @@
         },
         {
           "id": 1797859163933,
-          "text": "○ The first all time shooter is Curry 🏆",
+          "text": "✓ The first all time shooter is Curry 🏆",
           "items": [
             {
               "text": "The first all time shooter is Curry",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/21",
-          "isFinished": false
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
@@ -7319,5 +7319,5 @@
       ]
     }
   },
-  "updatedAt": 1797859167698
+  "updatedAt": 1797859193792
 }
