@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="app-version" content="20261221-122400">
+    <meta name="app-version" content="20261221-133100">
     <script>
         (function() {
             try {
@@ -5081,7 +5081,7 @@ const getCrystalBallSVG = (isActive) => `
        }; // 🌟 這個是整個 app 大包裝的關門括號！
 
         // 🎄 聖誕冬日童話飄落動畫（可愛雪人、拐杖糖、晶瑩雪花）
-        function createChristmasSnow() {
+        function createSeasonalFalling() {
             const container = document.getElementById('flower-container');
             if (!container) return;
             container.innerHTML = '';
@@ -5107,7 +5107,11 @@ const getCrystalBallSVG = (isActive) => `
                 document.head.appendChild(style);
             }
 
-            // ⛄ 可愛聖誕雪人
+            // 支援網址 ?month=1~12 預覽，預設於每月 1 號 00:00 依系統月份自動切換
+            const urlMonth = parseInt(new URLSearchParams(window.location.search).get('month'), 10);
+            const activeMonth = (urlMonth >= 1 && urlMonth <= 12) ? urlMonth : (new Date().getMonth() + 1);
+
+            // 12 月：聖誕雪人
             const snowmanSVG = `<svg viewBox="0 0 100 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="85" r="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
                 <circle cx="50" cy="76" r="3" fill="#334155"/>
@@ -5127,7 +5131,7 @@ const getCrystalBallSVG = (isActive) => `
                 <rect x="32" y="27" width="36" height="7" rx="3.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
             </svg>`;
 
-            // 🍬 經典聖誕拐杖糖 (獨立 clipPath ID，防止衝突)
+            // 12 月：經典聖誕拐杖糖 (獨立 clipPath ID，防止衝突)
             const candyCaneSVG = (id) => `<svg viewBox="0 0 100 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <clipPath id="cane-clip-${id}">
@@ -5156,7 +5160,7 @@ const getCrystalBallSVG = (isActive) => `
                 <circle cx="42" cy="66" r="4.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1"/>
             </svg>`;
 
-            // ❄️ 晶瑩雪花
+            // 12 月、1 月共用：晶瑩雪花
             const snowflakeSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <g stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round">
                     <line x1="50" y1="12" x2="50" y2="88"/>
@@ -5172,19 +5176,107 @@ const getCrystalBallSVG = (isActive) => `
                 <circle cx="50" cy="50" r="5" fill="#BFDBFE" stroke="#60A5FA" stroke-width="2"/>
             </svg>`;
 
-            // 隨機分布 16 個飄落裝飾
+            // 1 月：閃亮跨年金星
+            const janStarSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 61,35 88,38 68,57 73,84 50,71 27,84 32,57 12,38 39,35" fill="#FACC15" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="50,20 57,37 76,39 62,52 65,71 50,62 35,71 38,52 24,39 43,37" fill="#FEF08A"/>
+                <circle cx="42" cy="48" r="2.6" fill="#78350F"/>
+                <circle cx="58" cy="48" r="2.6" fill="#78350F"/>
+                <path d="M46,55 Q50,59 54,55" fill="none" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M18,16 L20,22 L26,24 L20,26 L18,32 L16,26 L10,24 L16,22 Z" fill="#FDE047"/>
+                <path d="M84,68 L86,73 L91,75 L86,77 L84,82 L82,77 L77,75 L82,73 Z" fill="#FDE047"/>
+            </svg>`;
+
+            // 1 月：冬日熱可可杯
+            const janCocoaSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36,24 Q32,16 38,10 M52,22 Q48,14 54,8 M66,24 Q62,16 68,10" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                <path d="M72,46 C86,46 86,72 72,72" fill="none" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+                <path d="M24,38 L72,38 L68,78 C67,85 60,88 48,88 C36,88 29,85 28,78 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+                <ellipse cx="48" cy="38" rx="24" ry="7" fill="#78350F" stroke="#92400E" stroke-width="2"/>
+                <rect x="34" y="31" width="11" height="8" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+                <rect x="49" y="32" width="11" height="8" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" transform="rotate(8 54 36)"/>
+                <path d="M48,57 C45,53 39,54 39,60 C39,65 48,70 48,70 C48,70 57,65 57,60 C57,54 51,53 48,57 Z" fill="#FEF3C7"/>
+            </svg>`;
+
+            // 2 月：喜氣燙金紅包袋
+            const febRedEnvelopeSVG = `<svg viewBox="0 0 100 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect x="22" y="14" width="56" height="82" rx="8" fill="#DC2626" stroke="#991B1B" stroke-width="2.5"/>
+                <path d="M22,22 Q50,48 78,22" fill="#B91C1C" stroke="#FACC15" stroke-width="2.5"/>
+                <circle cx="50" cy="54" r="15" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                <rect x="44" y="48" width="12" height="12" rx="1.5" fill="#DC2626"/>
+                <path d="M28,84 L72,84" stroke="#FDE047" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+            </svg>`;
+
+            // 2 月：大吉大利小橘子
+            const febTangerineSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,28 L52,16" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+                <path d="M50,24 Q34,12 24,22 Q36,32 50,24 Z" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+                <path d="M50,24 Q66,12 76,22 Q64,32 50,24 Z" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+                <ellipse cx="50" cy="58" rx="32" ry="28" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/>
+                <path d="M30,45 Q36,38 44,40" fill="none" stroke="#FED7AA" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="40" cy="56" r="2.5" fill="#7C2D12"/>
+                <circle cx="60" cy="56" r="2.5" fill="#7C2D12"/>
+                <path d="M46,63 Q50,67 54,63" fill="none" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`;
+
+            // 2 月：金元寶與粉紅愛心
+            const febIngotHeartSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,16 C45,10 35,12 35,20 C35,28 50,36 50,36 C50,36 65,28 65,20 C65,12 55,10 50,16 Z" fill="#F472B6" stroke="#DB2777" stroke-width="2"/>
+                <ellipse cx="50" cy="54" rx="20" ry="11" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+                <path d="M16,52 Q50,64 84,52 Q80,82 50,82 Q20,82 16,52 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M32,68 Q50,74 68,68" fill="none" stroke="#FEF9C3" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+
+            // 3 月（及 4-11 月常駐）：粉嫩五瓣櫻花
+            const marSakuraSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <g transform="rotate(0)"><path d="M0,0 C-14,-12 -16,-36 -4,-40 L0,-34 L4,-40 C16,-36 14,-12 0,0 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8"/></g>
+                    <g transform="rotate(72)"><path d="M0,0 C-14,-12 -16,-36 -4,-40 L0,-34 L4,-40 C16,-36 14,-12 0,0 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8"/></g>
+                    <g transform="rotate(144)"><path d="M0,0 C-14,-12 -16,-36 -4,-40 L0,-34 L4,-40 C16,-36 14,-12 0,0 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8"/></g>
+                    <g transform="rotate(216)"><path d="M0,0 C-14,-12 -16,-36 -4,-40 L0,-34 L4,-40 C16,-36 14,-12 0,0 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8"/></g>
+                    <g transform="rotate(288)"><path d="M0,0 C-14,-12 -16,-36 -4,-40 L0,-34 L4,-40 C16,-36 14,-12 0,0 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8"/></g>
+                    <circle cx="0" cy="0" r="6.5" fill="#FDE047" stroke="#EAB308" stroke-width="1.5"/>
+                </g>
+            </svg>`;
+
+            // 3 月（及 4-11 月常駐）：幸運翠綠四葉草
+            const marCloverSVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,52 Q52,78 64,88" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+                <g transform="translate(50,48)">
+                    <path d="M0,0 C-14,-10 -18,-30 -6,-34 C-1,-36 0,-28 0,-28 C0,-28 1,-36 6,-34 C18,-30 14,-10 0,0 Z" fill="#4ADE80" stroke="#16A34A" stroke-width="2" transform="rotate(0)"/>
+                    <path d="M0,0 C-14,-10 -18,-30 -6,-34 C-1,-36 0,-28 0,-28 C0,-28 1,-36 6,-34 C18,-30 14,-10 0,0 Z" fill="#22C55E" stroke="#16A34A" stroke-width="2" transform="rotate(90)"/>
+                    <path d="M0,0 C-14,-10 -18,-30 -6,-34 C-1,-36 0,-28 0,-28 C0,-28 1,-36 6,-34 C18,-30 14,-10 0,0 Z" fill="#4ADE80" stroke="#16A34A" stroke-width="2" transform="rotate(180)"/>
+                    <path d="M0,0 C-14,-10 -18,-30 -6,-34 C-1,-36 0,-28 0,-28 C0,-28 1,-36 6,-34 C18,-30 14,-10 0,0 Z" fill="#22C55E" stroke="#16A34A" stroke-width="2" transform="rotate(270)"/>
+                </g>
+            </svg>`;
+
+            // 3 月（及 4-11 月常駐）：輕舞春風小蝴蝶
+            const marButterflySVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <path d="M48,46 C26,18 10,32 18,50 C22,58 38,56 48,52 Z" fill="#A78BFA" stroke="#7C3AED" stroke-width="2"/>
+                <path d="M52,46 C74,18 90,32 82,50 C78,58 62,56 52,52 Z" fill="#A78BFA" stroke="#7C3AED" stroke-width="2"/>
+                <path d="M48,54 C30,58 22,78 36,80 C44,81 48,68 48,58 Z" fill="#60A5FA" stroke="#2563EB" stroke-width="2"/>
+                <path d="M52,54 C70,58 78,78 64,80 C56,81 52,68 52,58 Z" fill="#60A5FA" stroke="#2563EB" stroke-width="2"/>
+                <circle cx="28" cy="40" r="4" fill="#FEF08A"/>
+                <circle cx="72" cy="40" r="4" fill="#FEF08A"/>
+                <rect x="47" y="34" width="6" height="36" rx="3" fill="#334155"/>
+                <path d="M48,34 Q42,22 36,24 M52,34 Q58,22 64,24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+            </svg>`;
+
+            // 隨機分布 22 個當月季節飄落裝飾
             for (let i = 0; i < 22; i++) {
                 let wrapper = document.createElement('div');
                 wrapper.className = 'snow-outer';
                 const r = i % 3;
-                if (r === 0) {
-                    wrapper.innerHTML = snowmanSVG;
-                } else if (r === 1) {
-                    wrapper.innerHTML = candyCaneSVG(i);
+                if (activeMonth === 12) {
+                    wrapper.innerHTML = r === 0 ? snowmanSVG : (r === 1 ? candyCaneSVG(i) : snowflakeSVG);
+                } else if (activeMonth === 1) {
+                    wrapper.innerHTML = r === 0 ? janStarSVG : (r === 1 ? janCocoaSVG : snowflakeSVG);
+                } else if (activeMonth === 2) {
+                    wrapper.innerHTML = r === 0 ? febRedEnvelopeSVG : (r === 1 ? febTangerineSVG : febIngotHeartSVG);
                 } else {
-                    wrapper.innerHTML = snowflakeSVG;
+                    wrapper.innerHTML = r === 0 ? marSakuraSVG : (r === 1 ? marCloverSVG : marButterflySVG);
                 }
-                let size = Math.random() * 40 + 64; // 64~104px (原本的 2 倍大！)
+                let size = Math.random() * 40 + 64; // 64~104px
                 wrapper.style.width  = size + 'px';
                 wrapper.style.height = size + 'px';
                 wrapper.style.left = (Math.random() * 90 + 5) + '%';
@@ -5197,7 +5289,7 @@ const getCrystalBallSVG = (isActive) => `
         window.onload = function() {
             app.initData();
             app.showView('view-profile');
-            createChristmasSnow(); // 🎄 啟動聖誕冬日童話飄落魔法！
+            createSeasonalFalling(); // 依月份於每月 1 號自動切換背景飄落圖示
             app.syncWithCloud();  // ☁️ 開啟時自動與雲端確認並同步最新進度！
         };
     </script>
