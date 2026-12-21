@@ -3047,15 +3047,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1919,
+      "cookies": 1921,
       "drinks": 10,
       "mathTokens": 711,
       "correctStreak": 0,
-      "lastPetUpdate": 1797857759246,
+      "lastPetUpdate": 1797857767213,
       "activePoops": 0,
       "mathCounter": 0,
       "strokeCounter": 3,
-      "strokeTokens": 90,
+      "strokeTokens": 89,
       "poopCounter": 0,
       "gems": 1,
       "stars": 7,
@@ -3248,11 +3248,10 @@
         365,
         289,
         118,
-        175,
-        77
+        175
       ],
       "crystalRound": 1,
-      "crystalStreakCount": 277,
+      "crystalStreakCount": 278,
       "idiomQuestPool": [
         10,
         28,
@@ -7337,5 +7336,5 @@
       ]
     }
   },
-  "updatedAt": 1797857761613
+  "updatedAt": 1797857769567
 }
