@@ -3438,18 +3438,28 @@
         },
         {
           "id": 1797859304622,
-          "text": "○ The first ⭐",
+          "text": "✓ The first time we had to win 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 ⭐\n✓ 🐱 🐈 ⭐",
           "items": [
             {
-              "text": "The first",
-              "done": false,
+              "text": "The first time we had to win",
+              "done": true,
+              "sticker": "🏆"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": true,
+              "sticker": "⭐"
+            },
+            {
+              "text": "🐱 🐈",
+              "done": true,
               "sticker": "⭐"
             }
           ],
           "color": "bg-pink-100 border-pink-300",
           "sticker": "⭐",
           "date": "12/21",
-          "isFinished": false
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
@@ -7335,5 +7345,5 @@
       ]
     }
   },
-  "updatedAt": 1797859307853
+  "updatedAt": 1797859432635
 }
