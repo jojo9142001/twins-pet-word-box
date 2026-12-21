@@ -3057,12 +3057,12 @@
       "strokeCounter": 3,
       "strokeTokens": 92,
       "poopCounter": 0,
-      "gems": 48,
+      "gems": 1,
       "stars": 7,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 3,
+      "activePeeps": 0,
       "peepCounter": 2,
       "unlockedVideos": [
         "2026-03",
@@ -3301,9 +3301,10 @@
         "joke_04",
         "joke_05",
         "joke_06",
-        "joke_07"
+        "joke_07",
+        "joke_08"
       ],
-      "starsSpentOnJokes": 5,
+      "starsSpentOnJokes": 6,
       "typoQuestPool": [
         58,
         36,
@@ -7338,5 +7339,5 @@
       ]
     }
   },
-  "updatedAt": 1797857655866
+  "updatedAt": 1797857658652
 }
