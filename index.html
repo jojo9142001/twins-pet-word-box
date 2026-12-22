@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="app-version" content="20261221-133100">
+    <meta name="app-version" content="20261222-080244">
     <script>
         (function() {
             try {
@@ -3255,14 +3255,14 @@ const getCrystalBallSVG = (isActive) => `
                 const myData = this.appData[this.currentUser];
                 if (!myData) return;
                 const now = Date.now();
-                const cutoff = now - 24 * 60 * 60 * 1000;
+                const cutoff = now - 16 * 60 * 60 * 1000;
                 myData.recentCookieLogs = (myData.recentCookieLogs || []).filter(ts => ts > cutoff);
                 for (let i = 0; i < count; i++) myData.recentCookieLogs.push(now);
             },
 
             getMiniGameTickets: function(myData) {
                 const now = Date.now();
-                const cutoff = now - 24 * 60 * 60 * 1000;
+                const cutoff = now - 16 * 60 * 60 * 1000;
                 const recent = (myData.recentCookieLogs || []).filter(ts => ts > cutoff);
                 const earned = Math.floor(recent.length / 8);
                 const used = (myData.miniGameUsedLogs || []).filter(ts => ts > cutoff).length;
@@ -3286,7 +3286,7 @@ const getCrystalBallSVG = (isActive) => `
                 const myData = this.appData[this.currentUser];
                 const notes = (myData && myData.notes) ? [...myData.notes].reverse() : [];
                 if (notes.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-center text-amber-600 font-bold text-sm py-3">還沒有小紙條喔！Earn 8 fresh 🍪 (in 24h) to unlock! (1 note/day) 🐾</p>';
+                    grid.innerHTML = '<p class="col-span-full text-center text-amber-600 font-bold text-sm py-3">還沒有小紙條喔！Earn 8 fresh 🍪 (in 16h) to unlock! (1 note/16h) 🐾</p>';
                     if (toggleBtn) toggleBtn.classList.add('hidden');
                     return;
                 }
@@ -3319,7 +3319,7 @@ const getCrystalBallSVG = (isActive) => `
                 const myData = this.appData[this.currentUser];
                 if (!myData || !myData.notes) return;
                 const now = Date.now();
-                const cutoff = now - 24 * 60 * 60 * 1000;
+                const cutoff = now - 16 * 60 * 60 * 1000;
                 myData.notes = myData.notes.filter(n => n.id !== noteId);
                 if (noteId > cutoff && myData.miniGameUsedLogs && myData.miniGameUsedLogs.length > 0) {
                     const idx = myData.miniGameUsedLogs.findIndex(ts => ts > cutoff);
@@ -3342,15 +3342,15 @@ const getCrystalBallSVG = (isActive) => `
                 if (!myData) return;
                 if (this.getMiniGameTickets(myData) <= 0) {
                     const now = Date.now();
-                    const cutoff = now - 24 * 60 * 60 * 1000;
+                    const cutoff = now - 16 * 60 * 60 * 1000;
                     const used = (myData.miniGameUsedLogs || []).filter(ts => ts > cutoff).length;
                     if (used >= 1) {
-                        this.showModal('📌 今日已完成！', '24 小時內最多只能貼 <b>1 張</b> 便利貼喔！明天再來挑戰吧 ✨', '🐾');
+                        this.showModal('📌 今日已完成！', '16 小時內最多只能貼 <b>1 張</b> 便利貼喔！明天再來挑戰吧 ✨', '🐾');
                         return;
                     }
                     const recentCount = (myData.recentCookieLogs || []).filter(ts => ts > cutoff).length;
                     const need = Math.max(0, 8 - recentCount);
-                    this.showModal('🎮 差一點點！', `24 小時內賺滿 <b>8 🍪</b> 可解鎖小遊戲並貼 1 張便利貼（不扣餅乾）！<br><br>目前 24h 內已賺 ${recentCount} 🍪，再賺 <b>${need} 🍪</b> 就能玩囉！`, '🍪');
+                    this.showModal('🎮 差一點點！', `16 小時內賺滿 <b>8 🍪</b> 可解鎖小遊戲並貼 1 張便利貼（不扣餅乾）！<br><br>目前 16h 內已賺 ${recentCount} 🍪，再賺 <b>${need} 🍪</b> 就能玩囉！`, '🍪');
                     return;
                 }
                 document.getElementById('mg-phase-play').classList.remove('hidden-view');
@@ -3764,7 +3764,7 @@ const getCrystalBallSVG = (isActive) => `
                 const myData = this.appData[this.currentUser];
                 if (myData) {
                     const now = Date.now();
-                    const cutoff = now - 24 * 60 * 60 * 1000;
+                    const cutoff = now - 16 * 60 * 60 * 1000;
                     if (!myData.notes) myData.notes = [];
                     const d = new Date();
                     if (this.editingNoteId) {
