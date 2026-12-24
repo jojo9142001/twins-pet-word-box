@@ -7500,12 +7500,22 @@
         },
         {
           "id": 1798119659288,
-          "text": "○ Finish today's quiz ⭐",
+          "text": "○ I want Curry’s 4 for Christmas 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
-              "text": "Finish today's quiz",
+              "text": "I want Curry’s 4 for Christmas",
               "done": false,
-              "sticker": "⭐"
+              "sticker": "🏆"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": false,
+              "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
@@ -7519,5 +7529,5 @@
       ]
     }
   },
-  "updatedAt": 1798119674933
+  "updatedAt": 1798120080552
 }
