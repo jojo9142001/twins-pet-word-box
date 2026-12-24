@@ -7307,11 +7307,11 @@
       "notes": [
         {
           "id": 1797425928558,
-          "text": "✓ Get two points 🏆 🏆\n✓ Win a game 🏆 🏆\n✓ Play with mommy 🏆 🏆",
+          "text": "✓ Get two points 🏆 🏆\n○ Win a game 🏆 🏆\n✓ Play with mommy 🏆 🏆",
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/16",
-          "isFinished": true,
+          "isFinished": false,
           "items": [
             {
               "text": "Get two points 🏆",
@@ -7320,7 +7320,7 @@
             },
             {
               "text": "Win a game 🏆",
-              "done": true,
+              "done": false,
               "sticker": "🏆"
             },
             {
@@ -7451,5 +7451,5 @@
       ]
     }
   },
-  "updatedAt": 1798118796996
+  "updatedAt": 1798118802276
 }
