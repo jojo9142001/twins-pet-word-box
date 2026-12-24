@@ -7500,7 +7500,7 @@
         },
         {
           "id": 1798119659288,
-          "text": "○ I want Curry’s 4 for Christmas 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "text": "○ I want Curry’s 4 for Christmas 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
               "text": "I want Curry’s 4 for Christmas",
@@ -7509,12 +7509,12 @@
             },
             {
               "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             },
             {
               "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             }
           ],
@@ -7529,5 +7529,5 @@
       ]
     }
   },
-  "updatedAt": 1798120083624
+  "updatedAt": 1798120087099
 }
