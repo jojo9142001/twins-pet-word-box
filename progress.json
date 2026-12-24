@@ -3529,10 +3529,35 @@
           "sticker": "⭐",
           "date": "12/23",
           "isFinished": true
+        },
+        {
+          "id": 1798119202541,
+          "text": "○ Finish today's quiz ⭐\n○ 🌈 🌈 🌈 🌈 🌈 🌈 🌈 ⭐\n○ This is masha 🤦🏼‍♀️ ⭐",
+          "items": [
+            {
+              "text": "Finish today's quiz",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "🌈 🌈 🌈 🌈 🌈 🌈 🌈",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "This is masha 🤦🏼‍♀️",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/24",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1798031962222
+        1798119202541
       ]
     },
     "Ian": {
@@ -7467,5 +7492,5 @@
       ]
     }
   },
-  "updatedAt": 1798118984040
+  "updatedAt": 1798119203279
 }
