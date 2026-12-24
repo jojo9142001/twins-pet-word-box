@@ -7497,12 +7497,27 @@
           "sticker": "⭐",
           "date": "12/23",
           "isFinished": false
+        },
+        {
+          "id": 1798119659288,
+          "text": "○ Finish today's quiz ⭐",
+          "items": [
+            {
+              "text": "Finish today's quiz",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/24",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1798031548488
+        1798119659288
       ]
     }
   },
-  "updatedAt": 1798119620135
+  "updatedAt": 1798119660089
 }
