@@ -6767,15 +6767,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1999,
+      "cookies": 1998,
       "drinks": 100,
       "mathTokens": 546,
       "correctStreak": 0,
       "lastPetUpdate": 1798119617657,
       "activePoops": 0,
       "petName": "Doggy",
-      "poopCounter": 2,
-      "gems": 23,
+      "poopCounter": 3,
+      "gems": 24,
       "stars": 7,
       "mathCounter": 1,
       "strokeCounter": 1,
@@ -7529,5 +7529,5 @@
       ]
     }
   },
-  "updatedAt": 1798120331615
+  "updatedAt": 1798120333811
 }
