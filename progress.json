@@ -7422,7 +7422,7 @@
         },
         {
           "id": 1798031548488,
-          "text": "○ Play with my dad after he come back 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "text": "○ Play with my dad after he come back 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
               "text": "Play with my dad after he come back",
@@ -7431,7 +7431,7 @@
             },
             {
               "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             },
             {
@@ -7451,5 +7451,5 @@
       ]
     }
   },
-  "updatedAt": 1798118784765
+  "updatedAt": 1798118794214
 }
