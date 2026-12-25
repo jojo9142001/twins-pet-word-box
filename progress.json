@@ -3083,22 +3083,22 @@
           "nextReview": "2026-12-27"
         },
         "w_481_write_char": {
-          "box": 2,
-          "nextReview": "2026-12-27"
+          "box": 3,
+          "nextReview": "2027-01-01"
         }
       },
       "stats": {
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 1932,
+      "cookies": 1933,
       "drinks": 21,
       "mathTokens": 722,
       "correctStreak": 0,
       "lastPetUpdate": 1798118981945,
       "activePoops": 0,
-      "mathCounter": 0,
-      "strokeCounter": 0,
+      "mathCounter": 1,
+      "strokeCounter": 1,
       "strokeTokens": 96,
       "poopCounter": 3,
       "gems": 34,
@@ -3440,7 +3440,8 @@
         1798165620843,
         1798165627825,
         1798165640674,
-        1798165651475
+        1798165651475,
+        1798165670276
       ],
       "notes": [
         {
@@ -7547,5 +7548,5 @@
       ]
     }
   },
-  "updatedAt": 1798165653588
+  "updatedAt": 1798165672651
 }
