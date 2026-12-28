@@ -6835,10 +6835,10 @@
       "mathTokens": 553,
       "correctStreak": 0,
       "lastPetUpdate": 1798463776663,
-      "activePoops": 7,
+      "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 4,
-      "gems": 40,
+      "gems": 47,
       "stars": 8,
       "mathCounter": 2,
       "strokeCounter": 0,
@@ -7615,5 +7615,5 @@
       ]
     }
   },
-  "updatedAt": 1798463819052
+  "updatedAt": 1798463825318
 }
