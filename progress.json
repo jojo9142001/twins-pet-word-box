@@ -3092,7 +3092,7 @@
         "mastered": 0
       },
       "cookies": 1976,
-      "drinks": 18,
+      "drinks": 14,
       "mathTokens": 736,
       "correctStreak": 0,
       "lastPetUpdate": 1798464082611,
@@ -3101,13 +3101,13 @@
       "strokeCounter": 3,
       "strokeTokens": 106,
       "poopCounter": 3,
-      "gems": 42,
-      "stars": 7,
+      "gems": 0,
+      "stars": 8,
       "petName": "Heartcute💕🩵",
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 1,
-      "peepCounter": 1,
+      "activePeeps": 2,
+      "peepCounter": 0,
       "unlockedVideos": [
         "2026-03",
         "2026-04",
@@ -7615,5 +7615,5 @@
       ]
     }
   },
-  "updatedAt": 1798464101558
+  "updatedAt": 1798464103778
 }
