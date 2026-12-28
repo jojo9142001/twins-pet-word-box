@@ -6838,14 +6838,14 @@
       "activePoops": 0,
       "petName": "Doggy",
       "poopCounter": 4,
-      "gems": 49,
-      "stars": 8,
+      "gems": 0,
+      "stars": 9,
       "mathCounter": 2,
       "strokeCounter": 0,
       "strokeTokens": 52,
       "hunger": 100,
       "happiness": 100,
-      "activePeeps": 1,
+      "activePeeps": 0,
       "peepCounter": 0,
       "unlockedVideos": [
         "2026-03",
@@ -7615,5 +7615,5 @@
       ]
     }
   },
-  "updatedAt": 1798463829887
+  "updatedAt": 1798463831267
 }
