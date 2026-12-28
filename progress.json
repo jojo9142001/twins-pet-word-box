@@ -6830,7 +6830,7 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 2007,
+      "cookies": 2008,
       "drinks": 111,
       "mathTokens": 543,
       "correctStreak": 0,
@@ -6840,8 +6840,8 @@
       "poopCounter": 1,
       "gems": 2,
       "stars": 8,
-      "mathCounter": 1,
-      "strokeCounter": 1,
+      "mathCounter": 2,
+      "strokeCounter": 2,
       "strokeTokens": 44,
       "hunger": 100,
       "happiness": 100,
@@ -6927,7 +6927,6 @@
         "28. 二上_第10課": {
           "total": 38,
           "remainingIds": [
-            "w_453_write_char",
             "w_460_write_char",
             "w_463_write_char",
             "w_457_write_char",
@@ -6960,7 +6959,7 @@
             "w_469_write_pinyin"
           ],
           "stats": {
-            "correct": 7,
+            "correct": 8,
             "total": 38
           }
         }
@@ -7442,7 +7441,8 @@
         1798463359581,
         1798463392264,
         1798463416530,
-        1798463431835
+        1798463431835,
+        1798463446466
       ],
       "notes": [
         {
@@ -7616,5 +7616,5 @@
       ]
     }
   },
-  "updatedAt": 1798463434091
+  "updatedAt": 1798463448585
 }
