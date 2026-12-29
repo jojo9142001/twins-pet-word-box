@@ -6960,6 +6960,10 @@
         "w_488_write_pinyin": {
           "box": 2,
           "nextReview": "2027-01-01"
+        },
+        "w_489_write_pinyin": {
+          "box": 1,
+          "nextReview": "2026-12-29"
         }
       },
       "stats": {
@@ -7730,5 +7734,5 @@
       ]
     }
   },
-  "updatedAt": 1798552361633
+  "updatedAt": 1798552371317
 }
