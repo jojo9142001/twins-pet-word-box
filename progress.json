@@ -3627,28 +3627,28 @@
         },
         {
           "id": 1798551875757,
-          "text": "○ Finish today's quiz ⭐\n○ ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐\n○ ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ⭐",
+          "text": "✓ Finish today's quiz ⭐\n✓ ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐\n✓ ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ⭐",
           "items": [
             {
               "text": "Finish today's quiz",
-              "done": false,
+              "done": true,
               "sticker": "⭐"
             },
             {
               "text": "⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱",
-              "done": false,
+              "done": true,
               "sticker": "⭐"
             },
             {
               "text": "⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐",
-              "done": false,
+              "done": true,
               "sticker": "⭐"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/29",
-          "isFinished": false
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
@@ -7647,5 +7647,5 @@
       ]
     }
   },
-  "updatedAt": 1798551879465
+  "updatedAt": 1798551882773
 }
