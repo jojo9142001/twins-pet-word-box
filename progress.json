@@ -6952,6 +6952,10 @@
         "w_486_write_pinyin": {
           "box": 2,
           "nextReview": "2027-01-01"
+        },
+        "w_487_write_pinyin": {
+          "box": 1,
+          "nextReview": "2026-12-29"
         }
       },
       "stats": {
@@ -7721,5 +7725,5 @@
       ]
     }
   },
-  "updatedAt": 1798552342264
+  "updatedAt": 1798552348699
 }
