@@ -6868,6 +6868,10 @@
         "w_483_write_char": {
           "box": 1,
           "nextReview": "2026-12-29"
+        },
+        "w_484_write_char": {
+          "box": 1,
+          "nextReview": "2026-12-29"
         }
       },
       "stats": {
@@ -7622,5 +7626,5 @@
       ]
     }
   },
-  "updatedAt": 1798552044956
+  "updatedAt": 1798552075618
 }
