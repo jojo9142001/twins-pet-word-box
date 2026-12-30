@@ -7042,7 +7042,7 @@
         },
         "w_482_write_pinyin": {
           "box": 1,
-          "nextReview": "2026-12-30"
+          "nextReview": "2026-12-31"
         },
         "w_483_write_pinyin": {
           "box": 2,
@@ -7832,5 +7832,5 @@
       ]
     }
   },
-  "updatedAt": 1798636591451
+  "updatedAt": 1798636614741
 }
