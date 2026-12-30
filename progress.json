@@ -7828,12 +7828,37 @@
           "sticker": "⭐",
           "date": "12/24",
           "isFinished": false
+        },
+        {
+          "id": 1798637033045,
+          "text": "○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "items": [
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": false,
+              "sticker": "🏆"
+            },
+            {
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+              "done": false,
+              "sticker": "🏆"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "12/30",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1798119659288
+        1798637033045
       ]
     }
   },
-  "updatedAt": 1798636799431
+  "updatedAt": 1798637033830
 }
