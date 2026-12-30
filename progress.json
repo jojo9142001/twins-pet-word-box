@@ -3731,10 +3731,35 @@
           "sticker": "⭐",
           "date": "12/29",
           "isFinished": true
+        },
+        {
+          "id": 1798636337947,
+          "text": "○ Finish today's quiz ⭐\n○ ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐\n○ ⭐ ⭐",
+          "items": [
+            {
+              "text": "Finish today's quiz",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "⭐ ❤️ 🏆 🌈 🐶 🐱 ⭐ ❤️ 🏆 🌈 🐶 🐱",
+              "done": false,
+              "sticker": "⭐"
+            },
+            {
+              "text": "⭐",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-pink-100 border-pink-300",
+          "sticker": "⭐",
+          "date": "12/30",
+          "isFinished": false
         }
       ],
       "miniGameUsedLogs": [
-        1798551875757
+        1798636337947
       ]
     },
     "Ian": {
@@ -7821,5 +7846,5 @@
       ]
     }
   },
-  "updatedAt": 1798636270326
+  "updatedAt": 1798636338662
 }
