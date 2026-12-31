@@ -7849,12 +7849,12 @@
         },
         {
           "id": 1798726065892,
-          "text": "○ Finish today's quiz ⭐",
+          "text": "○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
-              "text": "Finish today's quiz",
+              "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
               "done": false,
-              "sticker": "⭐"
+              "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
@@ -7868,5 +7868,5 @@
       ]
     }
   },
-  "updatedAt": 1798726069500
+  "updatedAt": 1798726321479
 }
