@@ -7784,11 +7784,11 @@
         },
         {
           "id": 1798031548488,
-          "text": "○ Play with my dad after he come back 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "text": "✓ Play with my dad after he come back 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆\n✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
               "text": "Play with my dad after he come back",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             },
             {
@@ -7805,7 +7805,7 @@
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/23",
-          "isFinished": false
+          "isFinished": true
         },
         {
           "id": 1798119659288,
@@ -7868,5 +7868,5 @@
       ]
     }
   },
-  "updatedAt": 1798726357847
+  "updatedAt": 1798726365627
 }
