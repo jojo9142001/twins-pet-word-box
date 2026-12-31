@@ -7849,18 +7849,18 @@
         },
         {
           "id": 1798726065892,
-          "text": "○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "text": "✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
               "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/31",
-          "isFinished": false
+          "isFinished": true
         }
       ],
       "miniGameUsedLogs": [
@@ -7868,5 +7868,5 @@
       ]
     }
   },
-  "updatedAt": 1798726339948
+  "updatedAt": 1798726342451
 }
