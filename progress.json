@@ -7834,18 +7834,18 @@
         },
         {
           "id": 1798637033045,
-          "text": "○ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
+          "text": "✓ 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
           "items": [
             {
               "text": "🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆",
-              "done": false,
+              "done": true,
               "sticker": "🏆"
             }
           ],
           "color": "bg-sky-100 border-sky-300",
           "sticker": "⭐",
           "date": "12/30",
-          "isFinished": false
+          "isFinished": true
         },
         {
           "id": 1798726065892,
@@ -7868,5 +7868,5 @@
       ]
     }
   },
-  "updatedAt": 1798726322827
+  "updatedAt": 1798726336273
 }
