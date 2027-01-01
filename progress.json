@@ -3059,8 +3059,8 @@
           "nextReview": "2026-12-31"
         },
         "w_475_write_char": {
-          "box": 3,
-          "nextReview": "2026-12-31"
+          "box": 4,
+          "nextReview": "2027-01-15"
         },
         "w_476_write_char": {
           "box": 3,
@@ -3083,8 +3083,8 @@
           "nextReview": "2027-01-01"
         },
         "w_481_write_char": {
-          "box": 3,
-          "nextReview": "2027-01-01"
+          "box": 4,
+          "nextReview": "2027-01-15"
         },
         "w_482_write_char": {
           "box": 2,
@@ -3199,15 +3199,15 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 2005,
+      "cookies": 2007,
       "drinks": 38,
-      "mathTokens": 581,
+      "mathTokens": 582,
       "correctStreak": 0,
       "lastPetUpdate": 1798810542992,
       "activePoops": 0,
-      "mathCounter": 1,
-      "strokeCounter": 2,
-      "strokeTokens": 295,
+      "mathCounter": 0,
+      "strokeCounter": 0,
+      "strokeTokens": 296,
       "poopCounter": 4,
       "gems": 0,
       "stars": 0,
@@ -3293,7 +3293,9 @@
       "recentCookieLogs": [
         1798810539607,
         1798810575344,
-        1798810580410
+        1798810580410,
+        1798810587645,
+        1798810588311
       ]
     },
     "Ian": {
@@ -7258,5 +7260,5 @@
       ]
     }
   },
-  "updatedAt": 1798810582498
+  "updatedAt": 1798810590401
 }
