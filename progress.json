@@ -6506,7 +6506,7 @@
         },
         "w_483_write_char": {
           "box": 2,
-          "nextReview": "2027-01-03"
+          "nextReview": "2027-01-04"
         },
         "w_484_write_char": {
           "box": 2,
@@ -7225,5 +7225,5 @@
       ]
     }
   },
-  "updatedAt": 1798810177754
+  "updatedAt": 1798810204315
 }
