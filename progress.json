@@ -2607,8 +2607,8 @@
           "nextReview": "2026-11-30"
         },
         "w_416_write_char": {
-          "box": 3,
-          "nextReview": "2026-11-30"
+          "box": 4,
+          "nextReview": "2027-01-15"
         },
         "w_417_write_char": {
           "box": 4,
@@ -2715,8 +2715,8 @@
           "nextReview": "2027-01-03"
         },
         "w_425_write_pinyin": {
-          "box": 3,
-          "nextReview": "2026-11-29"
+          "box": 4,
+          "nextReview": "2027-01-15"
         },
         "w_426_write_pinyin": {
           "box": 4,
@@ -3199,14 +3199,14 @@
         "totalPracticed": 0,
         "mastered": 0
       },
-      "cookies": 2008,
+      "cookies": 2010,
       "drinks": 38,
-      "mathTokens": 582,
+      "mathTokens": 583,
       "correctStreak": 0,
       "lastPetUpdate": 1798810542992,
       "activePoops": 0,
-      "mathCounter": 1,
-      "strokeCounter": 1,
+      "mathCounter": 0,
+      "strokeCounter": 3,
       "strokeTokens": 296,
       "poopCounter": 4,
       "gems": 0,
@@ -3296,7 +3296,9 @@
         1798810580410,
         1798810587645,
         1798810588311,
-        1798810717456
+        1798810717456,
+        1798810726357,
+        1798810726957
       ]
     },
     "Ian": {
@@ -7261,5 +7263,5 @@
       ]
     }
   },
-  "updatedAt": 1798810720015
+  "updatedAt": 1798810729479
 }
