@@ -3309,6 +3309,26 @@
         1798810806682,
         1798810820433,
         1798810879927
+      ],
+      "notes": [
+        {
+          "id": 1798810965633,
+          "text": "○ Finish today's quiz ⭐",
+          "items": [
+            {
+              "text": "Finish today's quiz",
+              "done": false,
+              "sticker": "⭐"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "1/1",
+          "isFinished": false
+        }
+      ],
+      "miniGameUsedLogs": [
+        1798810965633
       ]
     },
     "Ian": {
@@ -7273,5 +7293,5 @@
       ]
     }
   },
-  "updatedAt": 1798810915884
+  "updatedAt": 1798810966669
 }
