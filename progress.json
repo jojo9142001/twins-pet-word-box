@@ -7233,8 +7233,28 @@
         1798810295451,
         1798810302419,
         1798810334088
+      ],
+      "notes": [
+        {
+          "id": 1798810508340,
+          "text": "○ Play like curry 🏆",
+          "items": [
+            {
+              "text": "Play like curry",
+              "done": false,
+              "sticker": "🏆"
+            }
+          ],
+          "color": "bg-sky-100 border-sky-300",
+          "sticker": "⭐",
+          "date": "1/1",
+          "isFinished": false
+        }
+      ],
+      "miniGameUsedLogs": [
+        1798810508340
       ]
     }
   },
-  "updatedAt": 1798810341762
+  "updatedAt": 1798810509292
 }
